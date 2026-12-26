@@ -1507,25 +1507,11 @@ inp.addEventListener("input",toggle);inp.addEventListener("focus",function(){sp.
 inp.addEventListener("blur",function(){sp.style.opacity="1";toggle();});
 });
 </script>
-<!-- Nexorin LangFix -->
+<!-- Nexorin LangFix2 -->
 <style>
-.lang-dropdown, .lang-menu, [class*="lang"] ul, [class*="lang"] > div {
-  position: absolute !important;
-  top: 100% !important;
-  left: 0 !important;
-  z-index: 99999 !important;
-  margin-top: 6px !important;
-}
-header, nav { position: relative !important; z-index: 1000 !important; }
+#nx-lang-wrap { position: fixed !important; top: 8px !important; left: 10px !important; z-index: 99999 !important; }
+#nx-lang-menu { background: #161326 !important; border: 1px solid rgba(255,255,255,0.18) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.6) !important; border-radius: 10px !important; padding: 4px !important; z-index: 999999 !important; }
+body { padding-top: 42px !important; }
 </style>
-<script>
-window.addEventListener("load",function(){
-  var btn=document.querySelector("[class*=lang],#langBtn,#langToggle");
-  if(btn&&btn.parentElement){
-    btn.parentElement.style.position="relative";
-    btn.parentElement.style.zIndex="99999";
-  }
-});
-</script>
 </body>
 </html>
