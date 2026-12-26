@@ -1367,5 +1367,20 @@ while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.no
 e.parentElement.appendChild(k);
 });
 </script>
+<!-- Nexorin Uyguntarz -->
+<script>
+window.addEventListener("load",function(){
+if(document.querySelector("[data-nx-uygun]"))return;
+var e=null,l=document.querySelectorAll("div,article,a");
+for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("BAXTER")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
+if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-uygun","1");
+var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/71iil6mNXnL._AC_AIweblab1392912,T4_FMavif_SF1172,1758_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="Uyguntarz Oversize Eşofman Takımı";}
+var u="https://www.amazon.com.tr/dp/B0HMPC2JFJ?tag=nexorin-21";
+var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
+var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
+while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("BAXTER")>-1)n.nodeValue="Uyguntarz Oversize Fermuarlı Kapüşonlu Takım";else if(v.indexOf("₺")>-1)n.nodeValue="₺409,90";}
+e.parentElement.appendChild(k);
+});
+</script>
 </body>
 </html>
