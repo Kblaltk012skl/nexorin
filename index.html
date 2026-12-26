@@ -1337,5 +1337,20 @@ while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.no
 e.parentElement.appendChild(k);
 });
 </script>
+<!-- Nexorin Puma -->
+<script>
+window.addEventListener("load",function(){
+if(document.querySelector("[data-nx-puma]"))return;
+var e=null,l=document.querySelectorAll("div,article,a");
+for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("Soundcore")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
+if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-puma","1");
+var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/61hNTjpza-L._AC_AIweblab1392912,T4_FMavif_SF1390,1390_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="PUMA Rebound V6";}
+var u="https://www.amazon.com.tr/dp/B0BLCLVRF5?tag=nexorin-21";
+var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
+var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
+while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.nodeValue="PUMA Rebound V6 Unisex Spor Ayakkabı";else if(v.indexOf("₺")>-1)n.nodeValue="₺1.760,00";}
+e.parentElement.appendChild(k);
+});
+</script>
 </body>
 </html>
