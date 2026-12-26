@@ -1513,5 +1513,39 @@ inp.addEventListener("blur",function(){sp.style.opacity="1";toggle();});
 #nx-lang-menu { background: #161326 !important; border: 1px solid rgba(255,255,255,0.18) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.6) !important; border-radius: 10px !important; padding: 4px !important; z-index: 999999 !important; }
 body { padding-top: 42px !important; }
 </style>
+<!-- Nexorin TopAuth -->
+<style>
+.nx-top-auth {
+  position: fixed !important;
+  top: 8px !important;
+  right: 10px !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  gap: 6px !important;
+  align-items: center !important;
+}
+.nx-top-auth button, .nx-top-auth a {
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  border-radius: 8px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+</style>
+<script>
+window.addEventListener("load",function(){
+  if(document.querySelector(".nx-top-auth"))return;
+  var els=Array.from(document.querySelectorAll("button,a"));
+  var g=els.find(function(x){var t=(x.textContent||"").trim();return t==="Giriş Yap"||t==="Log In";});
+  var k=els.find(function(x){var t=(x.textContent||"").trim();return t==="Kayıt Ol"||t==="Sign Up";});
+  if(!g&&!k)return;
+  var box=document.createElement("div");
+  box.className="nx-top-auth";
+  if(g)box.appendChild(g);
+  if(k)box.appendChild(k);
+  document.body.appendChild(box);
+});
+</script>
 </body>
 </html>
