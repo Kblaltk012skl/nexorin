@@ -1322,5 +1322,20 @@ while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.no
 e.parentElement.appendChild(k);
 });
 </script>
+<!-- Nexorin Moodix -->
+<script>
+window.addEventListener("load",function(){
+if(document.querySelector("[data-nx-moodix]"))return;
+var e=null,l=document.querySelectorAll("div,article,a");
+for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("Soundcore")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
+if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-moodix","1");
+var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/71DO4W8lp3L._AC_SL1500_.jpg";m.alt="Moodix KO23NB1701 ANC Kulaklık";}
+var u="https://www.amazon.com.tr/dp/B0CW1ZD855?tag=nexorin-21";
+var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
+var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
+while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.nodeValue="Moodix KO23NB1701 ANC Bluetooth Kulaküstü Kulaklık";else if(v.indexOf("₺")>-1)n.nodeValue="₺1.333,90";}
+e.parentElement.appendChild(k);
+});
+</script>
 </body>
 </html>
