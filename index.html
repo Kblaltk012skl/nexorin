@@ -1457,5 +1457,20 @@ while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("BAXTER")>-1)n.nodeV
 e.parentElement.appendChild(k);
 });
 </script>
+<!-- Nexorin AdidasAdv -->
+<script>
+window.addEventListener("load",function(){
+if(document.querySelector("[data-nx-adidasadv]"))return;
+var e=null,l=document.querySelectorAll("div,article,a");
+for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("adidas")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
+if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-adidasadv","1");
+var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/41HtpDH+t1L._AC_AIweblab1392912,T4_FMavif_SF962,1390_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="adidas Advantage Base 2.0";}
+var u="https://www.amazon.com.tr/dp/B0CKXXT67Z?tag=nexorin-21";
+var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
+var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
+while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("adidas")>-1)n.nodeValue="adidas Advantage Base 2.0 Kadın Spor Ayakkabı";else if(v.indexOf("₺")>-1)n.nodeValue="₺2.449,30";}
+e.parentElement.appendChild(k);
+});
+</script>
 </body>
 </html>
