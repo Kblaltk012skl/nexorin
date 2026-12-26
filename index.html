@@ -1472,5 +1472,40 @@ while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("adidas")>-1)n.nodeV
 e.parentElement.appendChild(k);
 });
 </script>
+<!-- Nexorin AsusPelta -->
+<script>
+window.addEventListener("load",function(){
+if(document.querySelector("[data-nx-asus]"))return;
+var e=null,l=document.querySelectorAll("div,article,a");
+for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("Soundcore")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
+if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-asus","1");
+var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/71DlIXoY+oL._AC_SL1500_.jpg";m.alt="ASUS ROG Pelta Kablosuz Gaming Kulaklık";}
+var u="https://www.amazon.com.tr/dp/B0DHY29PSM?tag=nexorin-21";
+var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
+var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
+while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.nodeValue="ASUS ROG Pelta Kablosuz Gaming Kulaklık";else if(v.indexOf("₺")>-1)n.nodeValue="₺6.599,00";}
+e.parentElement.appendChild(k);
+});
+</script>
+<!-- Nexorin AramaAnim -->
+<style>
+@keyframes nxSlide{0%{opacity:0;transform:translateY(8px)}18%{opacity:1;transform:translateY(0)}82%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}
+.nx-ph{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:rgba(255,255,255,0.45);font-size:14px;animation:nxSlide 2.6s ease-in-out infinite;white-space:nowrap}
+</style>
+<script>
+window.addEventListener("load",function(){
+var inp=document.querySelector("input[type=search],input[type=text]");
+if(!inp||document.querySelector(".nx-ph"))return;
+var p=inp.parentElement;if(getComputedStyle(p).position==="static")p.style.position="relative";
+var words=["Ayakkabı ara...","Kulaklık ara...","Sweatshirt ara...","Gaming kulaklık ara...","PlayStation 5 ara...","Dyson Airwrap ara..."];
+var sp=document.createElement("span");sp.className="nx-ph";sp.textContent=words[0];
+inp.setAttribute("data-orig-ph",inp.placeholder||"");inp.placeholder="";
+p.appendChild(sp);
+var idx=0;setInterval(function(){idx=(idx+1)%words.length;sp.textContent=words[idx];},2600);
+function toggle(){sp.style.display=inp.value.length>0?"none":"block";}
+inp.addEventListener("input",toggle);inp.addEventListener("focus",function(){sp.style.opacity="0.25";});
+inp.addEventListener("blur",function(){sp.style.opacity="1";toggle();});
+});
+</script>
 </body>
 </html>
