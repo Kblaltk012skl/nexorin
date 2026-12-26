@@ -1121,7 +1121,7 @@ function switchTab(target) {
 }
 #nx-lang-wrap.open #nx-lang-menu {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate(-50%,-50%) scale(1);
   pointer-events: auto;
 }
 .nx-lang-opt {
@@ -1489,8 +1489,8 @@ e.parentElement.appendChild(k);
 </script>
 <!-- Nexorin AramaAnim -->
 <style>
-@keyframes nxSlide{0%{opacity:0;transform:translateY(8px)}18%{opacity:1;transform:translateY(0)}82%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}
-.nx-ph{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:rgba(255,255,255,0.45);font-size:14px;animation:nxSlide 2.6s ease-in-out infinite;white-space:nowrap}
+@keyframes nxSlide{0%{opacity:0;transform:translate(-50%,calc(-50% + 8px))}18%{opacity:1;transform:translate(-50%,-50%)}82%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,calc(-50% - 8px))}}
+.nx-ph{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:rgba(255,255,255,0.45);font-size:14px;animation:nxSlide 2.6s ease-in-out infinite;white-space:nowrap}
 </style>
 <script>
 window.addEventListener("load",function(){
