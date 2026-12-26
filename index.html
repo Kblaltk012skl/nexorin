@@ -1275,14 +1275,21 @@ function switchTab(target) {
 })();
 </script>
 
+
+
 <!-- Nexorin PS5 -->
 <script>
-document.addEventListener("DOMContentLoaded",function(){
+window.addEventListener("load",function(){
   if(document.querySelector('[data-nx-ps5]'))return;
-  var cs=[].slice.call(document.querySelectorAll(".product-card,.card"));
-  var b=cs.find(function(c){return c.textContent.indexOf("Soundcore")>-1;});
-  if(!b||!b.parentElement)return;
-  var k=b.cloneNode(true);
+  var el=null,all=document.querySelectorAll("div,article,a");
+  for(var i=0;i<all.length;i++){
+    var t=all[i].textContent||"";
+    if(t.indexOf("Soundcore")>-1 && t.indexOf("₺")>-1 && all[i].querySelector("img") && all[i].parentElement){
+      el=all[i];
+    }
+  }
+  if(!el)return;
+  var k=el.cloneNode(true);
   k.setAttribute("data-nx-ps5","1");
   var im=k.querySelector("img");
   if(im){im.src="https://m.media-amazon.com/images/I/513MZ8n5Y7L._AC_SL1139_.jpg";im.alt="PS5 Slim Digital";}
@@ -1292,11 +1299,11 @@ document.addEventListener("DOMContentLoaded",function(){
   if(k.tagName==="A")k.href=u;
   var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
   while(n=w.nextNode()){
-    var t=n.nodeValue.trim();
-    if(t.indexOf("Soundcore")>-1)n.nodeValue="Sony PlayStation 5 Slim Digital (825 GB)";
-    else if(t.indexOf("₺")>-1)n.nodeValue="₺49.979,00";
+    var v=n.nodeValue.trim();
+    if(v.indexOf("Soundcore")>-1)n.nodeValue="Sony PlayStation 5 Slim Digital (825 GB)";
+    else if(v.indexOf("₺")>-1)n.nodeValue="₺49.979,00";
   }
-  b.parentElement.appendChild(k);
+  el.parentElement.appendChild(k);
 });
 </script>
 
