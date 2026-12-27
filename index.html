@@ -628,6 +628,8 @@ header .nav-container, header > div:first-child, .header-inner {
   <button type="button" class="tr-filter-btn active" onclick="filterTR('all', this)">Tümü</button>
   <button type="button" class="tr-filter-btn" onclick="filterTR('elektronik', this)">Elektronik</button>
   <button type="button" class="tr-filter-btn" onclick="filterTR('ayakkabi', this)">Ayakkabı</button>
+        <button class="cat-btn" data-cat="Giyim" onclick="filterCategory(\'Giyim\', this)">Giyim</button>
+        <button class="cat-btn" data-cat="Çocuk" onclick="filterCategory(\'Çocuk\', this)">Çocuk</button>
   </div>
     <div class="tr-card" data-cat="cocuk">
     <img src="https://m.media-amazon.com/images/I/61-LUzVtW8L._AC_AIweblab1392912,T4_FMavif_SF1318,1758_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="Kız Çocuk Peluş Unicorn %100 Pamuk Kalın Siyah Eşofman Takım">
@@ -1996,6 +1998,31 @@ window.addEventListener("load",function(){
   }
   setInterval(cleanChips, 250);
   cleanChips();
+})();
+</script>
+
+<script id="nx-unstick-tr">
+(function(){
+  function unstickTR(){
+    var el = Array.from(document.querySelectorAll("button, div, a, select")).find(function(x){
+      var t = (x.textContent || "").trim();
+      return (t === "TR ▾" || t === "TR" || t === "🇹🇷 TR ▾") && x.children.length <= 2;
+    });
+    if(!el) return;
+    var p = el;
+    for(var i = 0; i < 4 && p && p !== document.body; i++){
+      var cs = window.getComputedStyle(p);
+      if(cs.position === "fixed" || cs.position === "sticky"){
+        p.style.position = "static";
+        p.style.top = "auto";
+        p.style.left = "auto";
+        p.style.zIndex = "auto";
+      }
+      p = p.parentElement;
+    }
+  }
+  unstickTR();
+  setTimeout(unstickTR, 300);
 })();
 </script>
 
