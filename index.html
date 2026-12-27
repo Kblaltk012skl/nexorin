@@ -1810,58 +1810,72 @@ window.addEventListener("load",function(){
   }
 
   function setupRegisterFields(){
-    const modals = Array.from(document.querySelectorAll("form, div")).filter(el => {
+    const box = Array.from(document.querySelectorAll("form, div")).find(el => {
       const h = el.querySelector("h2,h3");
-      return h && /kayıt ol/i.test(h.textContent) && el.querySelector("input[type='email']");
+      return h && /(kayıt ol|giriş yap)/i.test(h.textContent) && el.querySelector("input[type='email']");
     });
-    const box = modals[0];
-    if(!box || box.querySelector("#nx-first-name")) return;
+    if(!box) return;
+    const h = box.querySelector("h2,h3");
+    const isReg = h && /kayıt ol/i.test(h.textContent);
 
+    let perk = box.querySelector("#nx-reg-perk");
+    let nameRow = box.querySelector("#nx-name-row");
     const emailInput = box.querySelector("input[type='email']");
-    const submitBtn = Array.from(box.querySelectorAll("button")).find(b => /kayıt ol/i.test(b.textContent.trim()));
-    if(!emailInput || !submitBtn) return;
+    if(!emailInput) return;
 
-    const perk = document.createElement("div");
-    perk.style.cssText = "font-size:12px;color:#d8b4fe;margin-bottom:10px;text-align:center;";
-    perk.textContent = "Üye ol: Beğendiğin ürünleri favorilerine kaydet ve özel fırsatları takip et!";
-    emailInput.parentElement.insertBefore(perk, emailInput);
+    if(!perk){
+      perk = document.createElement("div");
+      perk.id = "nx-reg-perk";
+      perk.style.cssText = "font-size:12px;color:#d8b4fe;margin-bottom:10px;text-align:center;";
+      perk.textContent = "Üye ol: Beğendiğin ürünleri favorilerine kaydet ve özel fırsatları takip et!";
+      emailInput.parentElement.insertBefore(perk, emailInput);
+    }
+    if(!nameRow){
+      nameRow = document.createElement("div");
+      nameRow.id = "nx-name-row";
+      nameRow.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
+      nameRow.innerHTML = `<input id="nx-first-name" type="text" placeholder="Adınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;"><input id="nx-last-name" type="text" placeholder="Soyadınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">`;
+      emailInput.parentElement.insertBefore(nameRow, emailInput);
+    }
 
-    const nameRow = document.createElement("div");
-    nameRow.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
-    nameRow.innerHTML = `
-      <input id="nx-first-name" type="text" placeholder="Adınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">
-      <input id="nx-last-name" type="text" placeholder="Soyadınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">`;
-    emailInput.parentElement.insertBefore(nameRow, emailInput);
+    perk.style.display = isReg ? "block" : "none";
+    nameRow.style.display = isReg ? "flex" : "none";
 
-    submitBtn.addEventListener("click", async function(e){
-      if(typeof sb === "undefined") return;
-      const fn = (document.getElementById("nx-first-name")?.value || "").trim();
-      const ln = (document.getElementById("nx-last-name")?.value || "").trim();
-      const em = (emailInput.value || "").trim();
-      const pwInput = box.querySelector("input[type='password']");
-      const pw = (pwInput?.value || "").trim();
-      if(!fn || !ln || !em || pw.length < 6){
+    const submitBtn = Array.from(box.querySelectorAll("button")).find(b => /kayıt ol/i.test((b.textContent||"").trim()) && !/hesabın yok mu/i.test((b.textContent||"").trim()));
+    if(submitBtn && !submitBtn.dataset.nxBound){
+      submitBtn.dataset.nxBound = "1";
+      submitBtn.addEventListener("click", async function(e){
+        const curH = box.querySelector("h2,h3");
+        if(!curH || !/kayıt ol/i.test(curH.textContent)) return;
+        if(typeof sb === "undefined") return;
+        const fn = (document.getElementById("nx-first-name")?.value || "").trim();
+        const ln = (document.getElementById("nx-last-name")?.value || "").trim();
+        const em = (emailInput.value || "").trim();
+        const pwInput = box.querySelector("input[type='password']");
+        const pw = (pwInput?.value || "").trim();
+        if(!fn || !ln || !em || pw.length < 6){
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          alert("Lütfen Ad, Soyad, E-posta ve en az 6 karakterli şifre girin.");
+          return;
+        }
         e.preventDefault();
         e.stopImmediatePropagation();
-        alert("Lütfen Ad, Soyad, E-posta ve en az 6 karakterli şifre girin.");
-        return;
-      }
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      const { error } = await sb.auth.signUp({
-        email: em,
-        password: pw,
-        options: {
-          emailRedirectTo: window.location.origin + window.location.pathname,
-          data: { first_name: fn, last_name: ln, full_name: fn + " " + ln }
+        const { error } = await sb.auth.signUp({
+          email: em,
+          password: pw,
+          options: {
+            emailRedirectTo: window.location.origin + window.location.pathname,
+            data: { first_name: fn, last_name: ln, full_name: fn + " " + ln }
+          }
+        });
+        if(error){
+          alert("Kayıt hatası: " + error.message);
+          return;
         }
-      });
-      if(error){
-        alert("Kayıt hatası: " + error.message);
-        return;
-      }
-      alert("Kayıt alındı! E-posta kutuna gelen onay linkine dokunarak hesabını aktifleştirebilirsin.");
-    }, true);
+        alert("Kayıt alındı! E-posta kutuna gelen onay linkine dokunarak hesabını aktifleştirebilirsin.");
+      }, true);
+    }
   }
 
   async function syncUserBar(){
