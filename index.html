@@ -529,7 +529,33 @@ header, nav, .navbar {
 #nx-ub-logout { display: none !important; }
 body { padding-top: 0 !important; margin-top: 0 !important; }
 header, .header, nav { padding-top: 6px !important; margin-top: 0 !important; }
-.nx-auth-corner { top: 6px !important; right: 10px !important; }
+
+</style>
+<style id="nx-clean-header">
+.nx-auth-corner {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 12px 2px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  z-index: 20 !important;
+}
+#nx-user-bar {
+  position: relative !important;
+  top: 0 !important;
+  padding: 6px 10px !important;
+  margin: 0 !important;
+}
+header, .header, nav {
+  position: relative !important;
+  margin-top: 0 !important;
+  padding-top: 6px !important;
+}
 </style>
 </head>
 <body>
