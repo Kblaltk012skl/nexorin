@@ -1931,34 +1931,46 @@ window.addEventListener("load",function(){
 
 <script id="nx-move-btns">
 window.addEventListener("load", function(){
-  var wrap = document.createElement("div");
-  wrap.id = "nx-top-right-btns";
-  wrap.style.cssText = "position:fixed;top:10px;right:12px;z-index:99999;display:flex;gap:6px;align-items:center;";
-  document.body.appendChild(wrap);
+  var wrap = document.getElementById("nx-top-right-btns");
+  if(!wrap){
+    wrap = document.createElement("div");
+    wrap.id = "nx-top-right-btns";
+    wrap.style.cssText = "position:fixed;top:10px;right:12px;z-index:99999;display:flex;gap:6px;align-items:center;";
+    document.body.appendChild(wrap);
+  }
 
   function placeTopRight(){
-    var btns = Array.from(document.querySelectorAll("button, a"));
-    btns.forEach(function(b){
+    var allBtns = Array.from(document.querySelectorAll("button, a"));
+    var adminBtns = allBtns.filter(b => (b.textContent || "").trim() === "+ Yönetim");
+    var logoutBtns = allBtns.filter(b => (b.textContent || "").trim() === "Çıkış Yap");
+
+    // Birden fazla varsa sadece en son ekleneni (aktif olani) tut, eskileri sil
+    if(adminBtns.length > 1){
+      adminBtns.slice(0, -1).forEach(b => b.remove());
+      adminBtns = [adminBtns[adminBtns.length - 1]];
+    }
+    if(logoutBtns.length > 1){
+      logoutBtns.slice(0, -1).forEach(b => b.remove());
+      logoutBtns = [logoutBtns[logoutBtns.length - 1]];
+    }
+
+    adminBtns.concat(logoutBtns).forEach(function(b){
       var t = (b.textContent || "").trim();
-      if(t === "+ Yönetim" || t === "Çıkış Yap"){
-        if(!wrap.contains(b)){
-          b.style.cssText = "padding:6px 10px;border-radius:10px;font-size:11px;font-weight:600;margin:0;position:static;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.4);";
-          if(t === "Çıkış Yap"){
-            b.style.background = "rgba(239,68,68,0.9)";
-            b.style.border = "1px solid rgba(255,255,255,0.2)";
-            b.style.color = "#fff";
-          } else {
-            b.style.background = "#7c3aed";
-            b.style.border = "1px solid #a78bfa";
-            b.style.color = "#fff";
-          }
-          wrap.appendChild(b);
-        }
+      b.style.cssText = "padding:6px 10px;border-radius:10px;font-size:11px;font-weight:600;margin:0;position:static;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.4);";
+      if(t === "Çıkış Yap"){
+        b.style.background = "rgba(239,68,68,0.9)";
+        b.style.border = "1px solid rgba(255,255,255,0.2)";
+        b.style.color = "#fff";
+      } else {
+        b.style.background = "#7c3aed";
+        b.style.border = "1px solid #a78bfa";
+        b.style.color = "#fff";
       }
+      if(!wrap.contains(b)) wrap.appendChild(b);
     });
   }
-  setTimeout(placeTopRight, 500);
-  setInterval(placeTopRight, 1200);
+  setTimeout(placeTopRight, 400);
+  setInterval(placeTopRight, 800);
 });
 </script>
 
