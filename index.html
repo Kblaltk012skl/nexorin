@@ -1929,5 +1929,36 @@ window.addEventListener("load",function(){
 })();
 </script>
 
+<script id="nx-move-btns">
+window.addEventListener("load", function(){
+  function moveAdminBtns(){
+    var bar = document.getElementById("nx-user-bar");
+    var links = bar ? bar.querySelector(".nx-ub-links") : null;
+    if(!bar || !links) return;
+    var btns = Array.from(document.querySelectorAll("button, a"));
+    btns.forEach(function(b){
+      var t = (b.textContent || "").trim();
+      if(t === "+ Yönetim" || t === "Çıkış Yap"){
+        if(!links.contains(b)){
+          b.style.cssText = "padding:5px 9px;border-radius:8px;font-size:11px;margin:0;position:static;cursor:pointer;";
+          if(t === "Çıkış Yap"){
+            b.style.background = "rgba(239,68,68,0.28)";
+            b.style.border = "1px solid rgba(239,68,68,0.5)";
+            b.style.color = "#fff";
+          } else {
+            b.style.background = "#7c3aed";
+            b.style.border = "1px solid #a78bfa";
+            b.style.color = "#fff";
+          }
+          links.appendChild(b);
+        }
+      }
+    });
+  }
+  setTimeout(moveAdminBtns, 900);
+  setInterval(moveAdminBtns, 1500);
+});
+</script>
+
 </body>
 </html>
