@@ -691,7 +691,13 @@ header, nav, .navbar {
           <option value="Satış Ortaklığı">Satış Ortaklığı</option>
           <option value="Yapay Zeka & Araçlar">Yapay Zeka & Araçlar</option>
           <option value="Ücretsiz Kaynaklar">Ücretsiz Kaynaklar</option>
-        </select>
+          <optgroup label="Türkiye (TL) Reyonları">
+    <option value="tr_giyim">TR - Giyim</option>
+    <option value="tr_cocuk">TR - Çocuk</option>
+    <option value="tr_ayakkabi">TR - Ayakkabı</option>
+    <option value="tr_elektronik">TR - Elektronik</option>
+  </optgroup>
+</select>
         <input type="text" id="prodPrice" class="form-input" placeholder="Fiyat (Örn: $28.83 veya Ücretsiz)" required />
         <textarea id="prodDesc" class="form-textarea" placeholder="Kısa açıklama (isteğe bağlı)"></textarea>
         <input type="url" id="prodImage" class="form-input" placeholder="Görsel linki (https://...)" />
@@ -1595,5 +1601,44 @@ window.addEventListener("load",function(){
   }
 });
 </script>
+<!-- Nexorin Supabase TR Bridge -->
+<script>
+(function(){
+  async function syncTrFromSupabase(){
+    if(typeof sb === 'undefined') return;
+    const grid = document.querySelector('.tr-card')?.parentElement;
+    if(!grid) return;
+    const { data, error } = await sb.from('products').select('*').like('category', 'tr_%').order('created_at', { ascending: false });
+    if(error || !data) return;
+    grid.querySelectorAll('.nx-sb-tr').forEach(el => el.remove());
+    data.forEach(p => {
+      const cat = (p.category || 'tr_giyim').replace('tr_', '');
+      const card = document.createElement('div');
+      card.className = 'tr-card nx-sb-tr';
+      card.setAttribute('data-cat', cat);
+      card.innerHTML = `
+        <img src="${p.image_url || ''}" alt="${p.title || ''}">
+        <span class="tr-badge">AMAZON TR</span>
+        <div class="tr-info">
+          <h3>${p.title || ''}</h3>
+          <div class="tr-action"><span class="tr-price">${p.price || ''}</span><a href="${p.link || '#'}" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
+        </div>`;
+      grid.insertBefore(card, grid.firstChild);
+    });
+  }
+  window.addEventListener('load', function(){
+    setTimeout(syncTrFromSupabase, 600);
+    const origLoad = window.loadProducts;
+    if(typeof origLoad === 'function'){
+      window.loadProducts = async function(){
+        const res = await origLoad.apply(this, arguments);
+        await syncTrFromSupabase();
+        return res;
+      };
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
