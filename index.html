@@ -1640,5 +1640,169 @@ window.addEventListener("load",function(){
 })();
 </script>
 
+<!-- Nexorin AuthPlus -->
+<style>
+#nx-user-bar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 9990;
+  background: rgba(18, 13, 29, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(124, 58, 237, 0.35);
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #fff;
+}
+.nx-ub-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.nx-ub-name { font-weight: 600; color: #e9d5ff; }
+.nx-ub-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nx-ub-btn {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(124, 58, 237, 0.22);
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nx-ub-btn:hover { background: rgba(124, 58, 237, 0.45); }
+.nx-ub-out { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.45); }
+</style>
+
+<div id="nx-user-bar">
+  <div class="nx-ub-inner">
+    <span class="nx-ub-name" id="nx-ub-greeting">Hoş geldin!</span>
+    <div class="nx-ub-links">
+      <button type="button" class="nx-ub-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Global</button>
+      <button type="button" class="nx-ub-btn" onclick="var t=document.querySelector('.tr-filter-btn'); if(t){t.scrollIntoView({behavior:'smooth'});}">Türkiye (TL)</button>
+      <button type="button" class="nx-ub-btn" onclick="var c=Array.from(document.querySelectorAll('.tr-filter-btn')).find(b=>b.textContent.trim()==='Çocuk'); if(c){c.click(); c.scrollIntoView({behavior:'smooth'});}">Çocuk</button>
+      <button type="button" class="nx-ub-btn" onclick="var g=Array.from(document.querySelectorAll('.tr-filter-btn')).find(b=>b.textContent.trim()==='Giyim'); if(g){g.click(); g.scrollIntoView({behavior:'smooth'});}">Giyim</button>
+      <button type="button" class="nx-ub-btn nx-ub-out" id="nx-ub-logout">Çıkış</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  let pendingEmail = "";
+
+  function setupRegisterFields(){
+    const modals = Array.from(document.querySelectorAll("form, div")).filter(el => {
+      const h = el.querySelector("h2,h3");
+      return h && /kayıt ol/i.test(h.textContent) && el.querySelector("input[type='email']");
+    });
+    const box = modals[0];
+    if(!box || box.querySelector("#nx-first-name")) return;
+
+    const emailInput = box.querySelector("input[type='email']");
+    const submitBtn = Array.from(box.querySelectorAll("button")).find(b => /kayıt ol/i.test(b.textContent.trim()));
+    if(!emailInput || !submitBtn) return;
+
+    const nameRow = document.createElement("div");
+    nameRow.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
+    nameRow.innerHTML = `
+      <input id="nx-first-name" type="text" placeholder="Adınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">
+      <input id="nx-last-name" type="text" placeholder="Soyadınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">`;
+    emailInput.parentElement.insertBefore(nameRow, emailInput);
+
+    const otpBox = document.createElement("div");
+    otpBox.id = "nx-otp-box";
+    otpBox.style.cssText = "display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);";
+    otpBox.innerHTML = `
+      <div style="font-size:12px;color:#d8b4fe;margin-bottom:8px;">E-postana gönderilen 6 haneli doğrulama kodunu gir:</div>
+      <div style="display:flex;gap:8px;">
+        <input id="nx-otp-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:#0f0a19;color:#fff;text-align:center;letter-spacing:3px;font-size:16px;">
+        <button type="button" id="nx-otp-verify" style="padding:10px 14px;border-radius:10px;border:none;background:#7c3aed;color:#fff;font-weight:600;cursor:pointer;">Onayla</button>
+      </div>`;
+    submitBtn.parentElement.insertBefore(otpBox, submitBtn.nextSibling);
+
+    submitBtn.addEventListener("click", async function(e){
+      if(typeof sb === "undefined") return;
+      const fn = (document.getElementById("nx-first-name")?.value || "").trim();
+      const ln = (document.getElementById("nx-last-name")?.value || "").trim();
+      const em = (emailInput.value || "").trim();
+      const pwInput = box.querySelector("input[type='password']");
+      const pw = (pwInput?.value || "").trim();
+      if(!fn || !ln || !em || pw.length < 6){
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        alert("Lütfen Ad, Soyad, E-posta ve en az 6 karakterli şifre girin.");
+        return;
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const { error } = await sb.auth.signUp({
+        email: em,
+        password: pw,
+        options: { data: { first_name: fn, last_name: ln, full_name: fn + " " + ln } }
+      });
+      if(error){
+        alert("Kayıt hatası: " + error.message);
+        return;
+      }
+      pendingEmail = em;
+      otpBox.style.display = "block";
+      alert("Kayıt alındı! E-posta kutuna gelen 6 haneli doğrulama kodunu aşağıya gir.");
+    }, true);
+
+    document.getElementById("nx-otp-verify").onclick = async function(){
+      const code = (document.getElementById("nx-otp-code")?.value || "").trim();
+      if(code.length < 6){ alert("6 haneli kodu eksiksiz gir."); return; }
+      const { error } = await sb.auth.verifyOtp({ email: pendingEmail, token: code, type: "signup" });
+      if(error){
+        alert("Kod doğrulanamadı: " + error.message);
+        return;
+      }
+      alert("E-posta doğrulandı! Hesabına giriş yapıldı.");
+      location.reload();
+    };
+  }
+
+  async function syncUserBar(){
+    if(typeof sb === "undefined") return;
+    const bar = document.getElementById("nx-user-bar");
+    const greet = document.getElementById("nx-ub-greeting");
+    const { data } = await sb.auth.getUser();
+    const user = data?.user;
+    if(user){
+      const meta = user.user_metadata || {};
+      const name = meta.full_name || ((meta.first_name || "") + " " + (meta.last_name || "")).trim() || user.email;
+      greet.textContent = "Hoş geldin, " + name;
+      bar.style.display = "block";
+    } else {
+      bar.style.display = "none";
+    }
+  }
+
+  window.addEventListener("load", function(){
+    const bar = document.getElementById("nx-user-bar");
+    if(bar && document.body.firstChild){
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+    document.getElementById("nx-ub-logout").onclick = async function(){
+      if(typeof sb !== "undefined"){
+        await sb.auth.signOut();
+        location.reload();
+      }
+    };
+    setInterval(setupRegisterFields, 500);
+    setTimeout(syncUserBar, 800);
+    if(typeof sb !== "undefined" && sb.auth){
+      sb.auth.onAuthStateChange(() => syncUserBar());
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
