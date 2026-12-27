@@ -1675,15 +1675,34 @@ window.addEventListener("load",function(){
   cursor: pointer;
   white-space: nowrap;
 }
-.nx-ub-btn:hover { background: rgba(124, 58, 237, 0.45); }
+.nx-ub-btn.active { background: #7c3aed; border-color: #a78bfa; }
 .nx-ub-out { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.45); }
+.nx-fav-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(18, 13, 29, 0.72);
+  color: #fff;
+  font-size: 16px;
+  line-height: 30px;
+  text-align: center;
+  cursor: pointer;
+  padding: 0;
+}
+.nx-fav-btn.saved { color: #fb7185; }
+.tr-card { position: relative; }
 </style>
 
 <div id="nx-user-bar">
   <div class="nx-ub-inner">
     <span class="nx-ub-name" id="nx-ub-greeting">Hoş geldin!</span>
     <div class="nx-ub-links">
-      <button type="button" class="nx-ub-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Global</button>
+      <button type="button" class="nx-ub-btn" id="nx-ub-favs">❤️ Favorilerim (<span id="nx-fav-count">0</span>)</button>
       <button type="button" class="nx-ub-btn" onclick="var t=document.querySelector('.tr-filter-btn'); if(t){t.scrollIntoView({behavior:'smooth'});}">Türkiye (TL)</button>
       <button type="button" class="nx-ub-btn" onclick="var c=Array.from(document.querySelectorAll('.tr-filter-btn')).find(b=>b.textContent.trim()==='Çocuk'); if(c){c.click(); c.scrollIntoView({behavior:'smooth'});}">Çocuk</button>
       <button type="button" class="nx-ub-btn" onclick="var g=Array.from(document.querySelectorAll('.tr-filter-btn')).find(b=>b.textContent.trim()==='Giyim'); if(g){g.click(); g.scrollIntoView({behavior:'smooth'});}">Giyim</button>
@@ -1694,7 +1713,68 @@ window.addEventListener("load",function(){
 
 <script>
 (function(){
-  let pendingEmail = "";
+  let currentUser = null;
+  let favFilterOn = false;
+
+  function favKey(){
+    return currentUser ? ("nx_favs_" + currentUser.id) : null;
+  }
+  function getFavs(){
+    const k = favKey();
+    if(!k) return [];
+    try { return JSON.parse(localStorage.getItem(k) || "[]"); }
+    catch(e){ return []; }
+  }
+  function setFavs(arr){
+    const k = favKey();
+    if(!k) return;
+    localStorage.setItem(k, JSON.stringify(arr));
+    updateFavUI();
+  }
+  function getCardId(card){
+    const a = card.querySelector("a[href]");
+    return a ? a.getAttribute("href").split("?")[0] : (card.querySelector("h3")?.textContent || "").trim();
+  }
+
+  function updateFavUI(){
+    const favs = getFavs();
+    const countEl = document.getElementById("nx-fav-count");
+    if(countEl) countEl.textContent = favs.length;
+
+    document.querySelectorAll(".tr-card").forEach(card => {
+      const id = getCardId(card);
+      let btn = card.querySelector(".nx-fav-btn");
+      if(!btn){
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nx-fav-btn";
+        btn.title = "Favorilere ekle";
+        btn.onclick = function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          if(!currentUser){
+            alert("Ürünleri favorilerine kaydetmek için ücretsiz Giriş Yap veya Kayıt Ol!");
+            const loginBtn = Array.from(document.querySelectorAll("button,a")).find(b => /^(Giriş Yap|Log In)$/i.test((b.textContent||"").trim()));
+            if(loginBtn) loginBtn.click();
+            return;
+          }
+          const list = getFavs();
+          const idx = list.indexOf(id);
+          if(idx > -1) list.splice(idx, 1);
+          else list.push(id);
+          setFavs(list);
+        };
+        card.appendChild(btn);
+      }
+      const saved = currentUser && favs.includes(id);
+      btn.textContent = saved ? "♥" : "♡";
+      btn.classList.toggle("saved", !!saved);
+
+      if(favFilterOn){
+        card.style.display = saved ? "" : "none";
+      }
+    });
+  }
 
   function setupRegisterFields(){
     const modals = Array.from(document.querySelectorAll("form, div")).filter(el => {
@@ -1708,23 +1788,17 @@ window.addEventListener("load",function(){
     const submitBtn = Array.from(box.querySelectorAll("button")).find(b => /kayıt ol/i.test(b.textContent.trim()));
     if(!emailInput || !submitBtn) return;
 
+    const perk = document.createElement("div");
+    perk.style.cssText = "font-size:12px;color:#d8b4fe;margin-bottom:10px;text-align:center;";
+    perk.textContent = "Üye ol: Beğendiğin ürünleri favorilerine kaydet ve özel fırsatları takip et!";
+    emailInput.parentElement.insertBefore(perk, emailInput);
+
     const nameRow = document.createElement("div");
     nameRow.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
     nameRow.innerHTML = `
       <input id="nx-first-name" type="text" placeholder="Adınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">
       <input id="nx-last-name" type="text" placeholder="Soyadınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">`;
     emailInput.parentElement.insertBefore(nameRow, emailInput);
-
-    const otpBox = document.createElement("div");
-    otpBox.id = "nx-otp-box";
-    otpBox.style.cssText = "display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);";
-    otpBox.innerHTML = `
-      <div style="font-size:12px;color:#d8b4fe;margin-bottom:8px;">E-postana gönderilen 6 haneli doğrulama kodunu gir:</div>
-      <div style="display:flex;gap:8px;">
-        <input id="nx-otp-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:#0f0a19;color:#fff;text-align:center;letter-spacing:3px;font-size:16px;">
-        <button type="button" id="nx-otp-verify" style="padding:10px 14px;border-radius:10px;border:none;background:#7c3aed;color:#fff;font-weight:600;cursor:pointer;">Onayla</button>
-      </div>`;
-    submitBtn.parentElement.insertBefore(otpBox, submitBtn.nextSibling);
 
     submitBtn.addEventListener("click", async function(e){
       if(typeof sb === "undefined") return;
@@ -1744,28 +1818,17 @@ window.addEventListener("load",function(){
       const { error } = await sb.auth.signUp({
         email: em,
         password: pw,
-        options: { data: { first_name: fn, last_name: ln, full_name: fn + " " + ln } }
+        options: {
+          emailRedirectTo: window.location.origin + window.location.pathname,
+          data: { first_name: fn, last_name: ln, full_name: fn + " " + ln }
+        }
       });
       if(error){
         alert("Kayıt hatası: " + error.message);
         return;
       }
-      pendingEmail = em;
-      otpBox.style.display = "block";
-      alert("Kayıt alındı! E-posta kutuna gelen 6 haneli doğrulama kodunu aşağıya gir.");
+      alert("Kayıt alındı! E-posta kutuna gelen onay linkine dokunarak hesabını aktifleştirebilirsin.");
     }, true);
-
-    document.getElementById("nx-otp-verify").onclick = async function(){
-      const code = (document.getElementById("nx-otp-code")?.value || "").trim();
-      if(code.length < 6){ alert("6 haneli kodu eksiksiz gir."); return; }
-      const { error } = await sb.auth.verifyOtp({ email: pendingEmail, token: code, type: "signup" });
-      if(error){
-        alert("Kod doğrulanamadı: " + error.message);
-        return;
-      }
-      alert("E-posta doğrulandı! Hesabına giriş yapıldı.");
-      location.reload();
-    };
   }
 
   async function syncUserBar(){
@@ -1773,15 +1836,17 @@ window.addEventListener("load",function(){
     const bar = document.getElementById("nx-user-bar");
     const greet = document.getElementById("nx-ub-greeting");
     const { data } = await sb.auth.getUser();
-    const user = data?.user;
-    if(user){
-      const meta = user.user_metadata || {};
-      const name = meta.full_name || ((meta.first_name || "") + " " + (meta.last_name || "")).trim() || user.email;
+    currentUser = data?.user || null;
+    if(currentUser){
+      const meta = currentUser.user_metadata || {};
+      const name = meta.full_name || ((meta.first_name || "") + " " + (meta.last_name || "")).trim() || currentUser.email;
       greet.textContent = "Hoş geldin, " + name;
       bar.style.display = "block";
     } else {
       bar.style.display = "none";
+      favFilterOn = false;
     }
+    updateFavUI();
   }
 
   window.addEventListener("load", function(){
@@ -1795,7 +1860,19 @@ window.addEventListener("load",function(){
         location.reload();
       }
     };
+    const favBtn = document.getElementById("nx-ub-favs");
+    favBtn.onclick = function(){
+      favFilterOn = !favFilterOn;
+      favBtn.classList.toggle("active", favFilterOn);
+      if(!favFilterOn){
+        document.querySelectorAll(".tr-card").forEach(c => c.style.display = "");
+      }
+      updateFavUI();
+      const first = document.querySelector(".tr-card");
+      if(first) first.scrollIntoView({behavior:"smooth"});
+    };
     setInterval(setupRegisterFields, 500);
+    setInterval(updateFavUI, 1200);
     setTimeout(syncUserBar, 800);
     if(typeof sb !== "undefined" && sb.auth){
       sb.auth.onAuthStateChange(() => syncUserBar());
