@@ -531,32 +531,6 @@ body { padding-top: 0 !important; margin-top: 0 !important; }
 header, .header, nav { padding-top: 6px !important; margin-top: 0 !important; }
 
 </style>
-<style id="nx-clean-header">
-.nx-auth-corner {
-  position: relative !important;
-  top: auto !important;
-  right: auto !important;
-  display: flex !important;
-  justify-content: flex-end !important;
-  align-items: center !important;
-  gap: 8px !important;
-  padding: 6px 12px 2px !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  z-index: 20 !important;
-}
-#nx-user-bar {
-  position: relative !important;
-  top: 0 !important;
-  padding: 6px 10px !important;
-  margin: 0 !important;
-}
-header, .header, nav {
-  position: relative !important;
-  margin-top: 0 !important;
-  padding-top: 6px !important;
-}
-</style>
 </head>
 <body>
 
@@ -1940,6 +1914,93 @@ window.addEventListener("load",function(){
       sb.auth.onAuthStateChange(() => syncUserBar());
     }
   });
+})();
+</script>
+
+<style id="nx-fix-all-css">
+/* Arama kutusu ve header'i butonlardan tamamen bagimsiz tut */
+.nx-auth-corner, .header-actions, .auth-buttons {
+  position: fixed !important;
+  top: 8px !important;
+  right: 10px !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+  background: transparent !important;
+}
+#nx-user-bar {
+  margin-top: 6px !important;
+}
+</style>
+
+<script id="nx-fix-all">
+(function(){
+  function fixModal(){
+    var modals = Array.from(document.querySelectorAll("form, div")).filter(function(el){
+      var h = el.querySelector("h2, h3");
+      return h && /(kayıt ol|giriş yap)/i.test(h.textContent) && el.querySelector("input[type='email']");
+    });
+    var box = modals[0];
+    if(!box) return;
+    var h = box.querySelector("h2, h3");
+    var isReg = h && /kayıt ol/i.test(h.textContent);
+
+    var emailInput = box.querySelector("input[type='email']");
+    if(!emailInput) return;
+
+    var perk = box.querySelector("#nx-reg-perk");
+    if(!perk){
+      perk = document.createElement("div");
+      perk.id = "nx-reg-perk";
+      perk.style.cssText = "font-size:12px;color:#d8b4fe;margin-bottom:10px;text-align:center;";
+      perk.textContent = "Üye ol: Beğendiğin ürünleri favorilerine kaydet ve özel fırsatları takip et!";
+      emailInput.parentElement.insertBefore(perk, emailInput);
+    }
+
+    var nameRow = box.querySelector("#nx-name-row");
+    if(!nameRow){
+      nameRow = document.createElement("div");
+      nameRow.id = "nx-name-row";
+      nameRow.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
+      nameRow.innerHTML = '<input id="nx-first-name" type="text" placeholder="Adınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;"><input id="nx-last-name" type="text" placeholder="Soyadınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">';
+      emailInput.parentElement.insertBefore(nameRow, emailInput);
+    }
+
+    // Kesin ayrim: sadece Kayit Ol'da goster, Giris Yap'ta gizle
+    perk.style.display = isReg ? "block" : "none";
+    nameRow.style.display = isReg ? "flex" : "none";
+  }
+
+  function fixHeaderBtns(){
+    // Giris Yap / Kayit Ol / + Yonetim / Cikis Yap butonlarinin bulundugu ortak kutuyu sag uste al
+    var targetBtns = Array.from(document.querySelectorAll("header button, header a, nav button, nav a, .nx-auth-corner button")).filter(function(b){
+      var t = (b.textContent || "").trim();
+      return t === "Giriş Yap" || t === "Kayıt Ol" || t === "+ Yönetim" || t === "Çıkış Yap";
+    });
+    if(targetBtns.length === 0) return;
+
+    var parent = targetBtns[0].parentElement;
+    if(parent && parent.id !== "nx-user-bar"){
+      parent.style.position = "fixed";
+      parent.style.top = "8px";
+      parent.style.right = "10px";
+      parent.style.zIndex = "9999";
+      parent.style.display = "flex";
+      parent.style.alignItems = "center";
+      parent.style.gap = "6px";
+      parent.style.margin = "0";
+      parent.style.width = "auto";
+    }
+  }
+
+  setInterval(function(){
+    fixModal();
+    fixHeaderBtns();
+  }, 150);
 })();
 </script>
 
