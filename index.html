@@ -531,6 +531,40 @@ body { padding-top: 0 !important; margin-top: 0 !important; }
 header, .header, nav { padding-top: 6px !important; margin-top: 0 !important; }
 
 </style>
+<style id="nx-nav-clean">
+#navActions {
+  position: static !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+  margin-left: auto !important;
+  padding: 0 !important;
+  width: auto !important;
+  order: -1 !important;
+}
+#navActions .btn {
+  padding: 6px 12px !important;
+  font-size: 12px !important;
+  border-radius: 10px !important;
+  white-space: nowrap !important;
+}
+header .nav-container, header > div:first-child, .header-inner {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.search-box, .search-wrap, .nav-search {
+  width: 100% !important;
+  flex: 1 1 100% !important;
+  order: 2 !important;
+  margin-top: 2px !important;
+}
+.logo, .brand {
+  order: -2 !important;
+}
+</style>
 </head>
 <body>
 
@@ -793,7 +827,13 @@ header, .header, nav { padding-top: 6px !important; margin-top: 0 !important; }
       }
     }
 
-    function openAuthModal(mode) {
+    function openAuthModal(mode) { /* nx-instant-toggle */
+      setTimeout(function(){
+        var perk = document.getElementById('nx-reg-perk');
+        var nameRow = document.getElementById('nx-name-row');
+        if (perk) perk.style.display = (mode === 'signup') ? 'block' : 'none';
+        if (nameRow) nameRow.style.display = (mode === 'signup') ? 'flex' : 'none';
+      }, 0);
       authMode = mode;
       document.getElementById('authTitle').textContent = mode === 'login' ? 'Giriş Yap' : 'Kayıt Ol';
       document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Giriş Yap' : 'Kayıt Ol';
@@ -1914,89 +1954,6 @@ window.addEventListener("load",function(){
       sb.auth.onAuthStateChange(() => syncUserBar());
     }
   });
-})();
-</script>
-
-<style id="nx-fix-all-css">
-.nx-pinned-topright {
-  position: fixed !important;
-  top: 8px !important;
-  right: 12px !important;
-  z-index: 99999 !important;
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  gap: 6px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  width: auto !important;
-  max-width: none !important;
-  background: transparent !important;
-  transform: none !important;
-}
-#nx-user-bar {
-  margin-top: 4px !important;
-}
-</style>
-
-<script id="nx-fix-all">
-(function(){
-  function isInModal(el){
-    return !!el.closest("form") || Array.from(document.querySelectorAll("div")).some(function(d){
-      var h = d.querySelector("h2, h3");
-      return h && /(kayıt ol|giriş yap)/i.test(h.textContent) && d.querySelector("input[type='email']") && d.contains(el);
-    });
-  }
-
-  function fixModal(){
-    var box = Array.from(document.querySelectorAll("form, div")).find(function(el){
-      var h = el.querySelector("h2, h3");
-      return h && /(kayıt ol|giriş yap)/i.test(h.textContent) && el.querySelector("input[type='email']");
-    });
-    if(!box) return;
-    var h = box.querySelector("h2, h3");
-    var isReg = h && /kayıt ol/i.test(h.textContent);
-    var emailInput = box.querySelector("input[type='email']");
-    if(!emailInput) return;
-
-    var perk = box.querySelector("#nx-reg-perk");
-    if(!perk){
-      perk = document.createElement("div");
-      perk.id = "nx-reg-perk";
-      perk.style.cssText = "font-size:12px;color:#d8b4fe;margin-bottom:10px;text-align:center;";
-      perk.textContent = "Üye ol: Beğendiğin ürünleri favorilerine kaydet ve özel fırsatları takip et!";
-      emailInput.parentElement.insertBefore(perk, emailInput);
-    }
-    var nameRow = box.querySelector("#nx-name-row");
-    if(!nameRow){
-      nameRow = document.createElement("div");
-      nameRow.id = "nx-name-row";
-      nameRow.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
-      nameRow.innerHTML = '<input id="nx-first-name" type="text" placeholder="Adınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;"><input id="nx-last-name" type="text" placeholder="Soyadınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">';
-      emailInput.parentElement.insertBefore(nameRow, emailInput);
-    }
-    perk.style.display = isReg ? "block" : "none";
-    nameRow.style.display = isReg ? "flex" : "none";
-  }
-
-  function pinAuthBtns(){
-    var btns = Array.from(document.querySelectorAll("button, a")).filter(function(b){
-      var t = (b.textContent || "").trim();
-      return (t === "Giriş Yap" || t === "Kayıt Ol" || t === "+ Yönetim" || t === "Çıkış Yap") && !isInModal(b);
-    });
-    if(btns.length === 0) return;
-
-    var parent = btns[0].parentElement;
-    if(parent && parent.id !== "nx-user-bar"){
-      parent.classList.add("nx-pinned-topright");
-    }
-  }
-
-  // Yanip sonmeyi kesmek icin hem tiklamada hem gozlemcide aninda calistir
-  document.addEventListener("click", function(){ setTimeout(fixModal, 0); }, true);
-  var mo = new MutationObserver(function(){ fixModal(); pinAuthBtns(); });
-  mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-  setTimeout(function(){ fixModal(); pinAuthBtns(); }, 300);
 })();
 </script>
 
