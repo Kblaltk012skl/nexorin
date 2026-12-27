@@ -473,7 +473,7 @@ html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
 
 .tr-filters {
   grid-column: 1 / -1 !important;
-  display: flex !important;
+  display: flex;
   flex-direction: row !important;
   flex-wrap: wrap !important;
   justify-content: flex-start !important;
@@ -1521,7 +1521,7 @@ body { padding-top: 42px !important; }
   top: 8px !important;
   right: 10px !important;
   z-index: 99999 !important;
-  display: flex !important;
+  display: flex;
   gap: 6px !important;
   align-items: center !important;
 }
@@ -1549,7 +1549,7 @@ window.addEventListener("load",function(){
       var t=(el.textContent||"").trim();
       return (t==="Çıkış Yap"||t==="+ Yönetim"||t==="Log Out") && el.offsetParent!==null;
     });
-    box.style.display=logged?"none":"flex";
+    box.style.setProperty("display",logged?"none":"flex","important");
   }
   syncAuth();
   setInterval(syncAuth,400);
