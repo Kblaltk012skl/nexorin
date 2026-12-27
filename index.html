@@ -1514,10 +1514,10 @@ inp.addEventListener("blur",function(){sp.style.opacity="1";toggle();});
 #nx-lang-menu { background: #161326 !important; border: 1px solid rgba(255,255,255,0.18) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.6) !important; border-radius: 10px !important; padding: 4px !important; z-index: 999999 !important; }
 body { padding-top: 42px !important; }
 </style>
-<!-- Nexorin TopAuth -->
+<!-- Nexorin TopAuth2 -->
 <style>
 .nx-top-auth {
-  position: fixed !important;
+  position: absolute !important;
   top: 8px !important;
   right: 10px !important;
   z-index: 99999 !important;
@@ -1536,16 +1536,23 @@ body { padding-top: 42px !important; }
 </style>
 <script>
 window.addEventListener("load",function(){
-  if(document.querySelector(".nx-top-auth"))return;
   var els=Array.from(document.querySelectorAll("button,a"));
   var g=els.find(function(x){var t=(x.textContent||"").trim();return t==="Giriş Yap"||t==="Log In";});
   var k=els.find(function(x){var t=(x.textContent||"").trim();return t==="Kayıt Ol"||t==="Sign Up";});
-  if(!g&&!k)return;
   var box=document.createElement("div");
   box.className="nx-top-auth";
   if(g)box.appendChild(g);
   if(k)box.appendChild(k);
-  document.body.appendChild(box);
+  if(box.children.length)document.body.appendChild(box);
+  function syncAuth(){
+    var logged=Array.from(document.querySelectorAll("button,a")).some(function(el){
+      var t=(el.textContent||"").trim();
+      return (t==="Çıkış Yap"||t==="+ Yönetim"||t==="Log Out") && el.offsetParent!==null;
+    });
+    box.style.display=logged?"none":"flex";
+  }
+  syncAuth();
+  setInterval(syncAuth,400);
 });
 </script>
 </body>
