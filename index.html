@@ -2069,5 +2069,49 @@ window.addEventListener("load",function(){
 })();
 </script>
 
+
+<script>
+(function(){
+  const ruMap = {
+    "Çocuk": "Дети",
+    "İncele →": "Смотреть →",
+    "Ücretsiz": "Бесплатно",
+    "AFFİLİATE": "ПАРТНЁРКА",
+    "YAPAY ZEKA & ARAÇLAR": "ИИ И ИНСТРУМЕНТЫ",
+    "ÜCRETSİZ KAYNAKLAR": "БЕСПЛАТНЫЕ РЕСУРСЫ",
+    "77 Quick & Easy Keto Recipes | E-kitap": "77 быстрых кето-рецептов | Электронная книга",
+    "Faceless YouTube Automation | E-kitap": "Автоматизация YouTube без лица | Электронная книга",
+    "Fitness After 40 | E-books": "Фитнес после 40 | Электронные книги",
+    "30 Day Life Reset Planner | Video Kurs & Planlayıcı": "Планер перезагрузки на 30 дней | Видеокурс и планер",
+    "Remove.bg | Tek Tıkla Arka Plan Silme Aracı": "Remove.bg | Удаление фона в один клик",
+    "Notion | Hepsi Bir Arada Planlayıcı & Not Uygulaması": "Notion | Универсальный планер и заметки",
+    "Tommy Hilfiger Erkek Temel Pamuklu Yuvarlak Yaka Kazak": "Tommy Hilfiger мужской хлопковый свитер"
+  };
+
+  function applyCardLang() {
+    const htmlLang = (document.documentElement.lang || "").toLowerCase();
+    const isRu = htmlLang === "ru" || document.body.innerText.includes("Одежда") || document.body.innerText.includes("Электроника");
+
+    document.querySelectorAll("h3, button, a, span, div").forEach(el => {
+      if (el.children.length > 0) return;
+      const cur = el.textContent.trim();
+      if (!cur) return;
+
+      if (!el.dataset.origText && ruMap[cur]) {
+        el.dataset.origText = cur;
+      }
+      if (isRu && el.dataset.origText && ruMap[el.dataset.origText]) {
+        el.textContent = ruMap[el.dataset.origText];
+      } else if (!isRu && el.dataset.origText) {
+        el.textContent = el.dataset.origText;
+      }
+    });
+  }
+
+  document.addEventListener("click", () => setTimeout(applyCardLang, 150));
+  window.addEventListener("load", () => setTimeout(applyCardLang, 300));
+})();
+</script>
+
 </body>
 </html>
