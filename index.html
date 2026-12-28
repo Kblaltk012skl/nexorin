@@ -2072,185 +2072,192 @@ window.addEventListener("load",function(){
 
 
 
+
 <script>
 (function(){
   const i18nMap = {
     // UI / Butonlar / Rozetler
-    "Çocuk": { en: "Kids", ru: "Дети" },
-    "İncele →": { en: "View →", ru: "Смотреть →" },
-    "Ücretsiz": { en: "Free", ru: "Бесплатно" },
-    "Fırsatı Gör →": { en: "View Deal →", ru: "Смотреть →" },
-    "AFFİLİATE": { en: "AFFILIATE", ru: "ПАРТНЁРКА" },
-    "YAPAY ZEKA & ARAÇLAR": { en: "AI & TOOLS", ru: "ИИ И ИНСТРУМЕНТЫ" },
-    "ÜCRETSİZ KAYNAKLAR": { en: "FREE RESOURCES", ru: "БЕСПЛАТНЫЕ РЕСУРСЫ" },
+    "çocuk": { tr: "Çocuk", en: "Kids", ru: "Дети" },
+    "incele →": { tr: "İncele →", en: "View →", ru: "Смотреть →" },
+    "ücretsiz": { tr: "Ücretsiz", en: "Free", ru: "Бесплатно" },
+    "fırsatı gör →": { tr: "Fırsatı Gör →", en: "View Deal →", ru: "Смотреть →" },
+    "affi̇li̇ate": { tr: "AFFİLİATE", en: "AFFILIATE", ru: "ПАРТНЁРКА" },
+    "affiliate": { tr: "AFFİLİATE", en: "AFFILIATE", ru: "ПАРТНЁРКА" },
+    "yapay zeka & araçlar": { tr: "YAPAY ZEKA & ARAÇLAR", en: "AI & TOOLS", ru: "ИИ И ИНСТРУМЕНТЫ" },
+    "ücretsiz kaynaklar": { tr: "ÜCRETSİZ KAYNAKLAR", en: "FREE RESOURCES", ru: "БЕСПЛАТНЫЕ РЕСУРСЫ" },
 
     // Global (USD) Urunler
-    "77 Quick & Easy Keto Recipes | E-kitap": {
+    "77 quick & easy keto recipes | e-kitap": {
       en: "77 Quick & Easy Keto Recipes | E-book",
       ru: "77 быстрых кето-рецептов | Электронная книга"
     },
-    "Faceless YouTube Automation | E-kitap": {
+    "faceless youtube automation | e-kitap": {
       en: "Faceless YouTube Automation | E-book",
       ru: "Автоматизация YouTube без лица | Электронная книга"
     },
-    "Fitness After 40 | E-books": {
+    "fitness after 40 | e-books": {
       en: "Fitness After 40 | E-books",
       ru: "Фитнес после 40 | Электронные книги"
     },
-    "30 Day Life Reset Planner | Video Kurs & Planlayıcı": {
+    "30 day life reset planner | video kurs & planlayıcı": {
       en: "30 Day Life Reset Planner | Video Course & Planner",
       ru: "Планер перезагрузки на 30 дней | Видеокурс и планер"
     },
-    "Remove.bg | Tek Tıkla Arka Plan Silme Aracı": {
+    "remove.bg | tek tıkla arka plan silme aracı": {
       en: "Remove.bg | One-Click Background Remover",
       ru: "Remove.bg | Удаление фона в один клик"
     },
-    "Notion | Hepsi Bir Arada Planlayıcı & Not Uygulaması": {
+    "notion | hepsi bir arada planlayıcı & not uygulaması": {
       en: "Notion | All-in-One Planner & Notes App",
       ru: "Notion | Универсальный планер и заметки"
     },
-    "CapCut | Hızlı Video Düzenleme & Altyazı Aracı": {
+    "capcut | hızlı video düzenleme & altyazı aracı": {
       en: "CapCut | Fast Video Editing & Captions Tool",
       ru: "CapCut | Быстрый монтаж видео и субтитры"
     },
-    "Canva | Hazır Tasarım & Sosyal Medya Şablonları": {
+    "canva | hazır tasarım & sosyal medya şablonları": {
       en: "Canva | Ready Designs & Social Media Templates",
       ru: "Canva | Готовые дизайны и шаблоны для соцсетей"
     },
-    "ChatGPT | Yapay Zeka Asistanı & İçerik Üretici": {
+    "chatgpt | yapay zeka asistanı & içerik üretici": {
       en: "ChatGPT | AI Assistant & Content Creator",
       ru: "ChatGPT | ИИ-ассистент и генератор контента"
     },
-    "870 ChatGPT Prompts | Satış Ortaklığı & Pazarlama Paketi": {
+    "870 chatgpt prompts | satış ortaklığı & pazarlama paketi": {
       en: "870 ChatGPT Prompts | Affiliate & Marketing Pack",
       ru: "870 промптов ChatGPT | Пакет для маркетинга"
     },
-    "Etsy Starter Kit | Yeni Başlayanlar İçin": {
+    "etsy starter kit | yeni başlayanlar için": {
       en: "Etsy Starter Kit | For Beginners",
       ru: "Стартовый набор Etsy | Для начинающих"
     },
 
     // Turkiye (TRY) Urunler
-    "BAXTER Erkek Dik Yakalı Fermuarlı Sweatshirt": {
+    "baxter erkek dik yakalı fermuarlı sweatshirt": {
       en: "BAXTER Men's Stand Collar Zip Sweatshirt",
       ru: "Мужская толстовка на молнии BAXTER"
     },
-    "Crocs Crocband Unisex Terlik": {
+    "crocs crocband unisex terlik": {
       en: "Crocs Crocband Unisex Clogs",
       ru: "Унисекс сабо Crocs Crocband"
     },
-    "DeFacto Erkek Çocuk Regular Fit Kapüşonlu Sweatshirt": {
+    "defacto erkek çocuk regular fit kapüşonlu sweatshirt": {
       en: "DeFacto Boys' Regular Fit Hooded Sweatshirt",
       ru: "Толстовка с капюшоном DeFacto для мальчиков"
     },
-    "DeFacto Regular Fit Kapüşonlu Sweatshirt Erkek Çocuk": {
+    "defacto regular fit kapüşonlu sweatshirt erkek çocuk": {
       en: "DeFacto Regular Fit Boys' Hooded Sweatshirt",
       ru: "Толстовка DeFacto с капюшоном для мальчиков"
     },
-    "HUAWEI FreeBuds SE 2 Bluetooth Kulaklık": {
+    "huawei freebuds se 2 bluetooth kulaklık": {
       en: "HUAWEI FreeBuds SE 2 Bluetooth Earbuds",
       ru: "Беспроводные наушники HUAWEI FreeBuds SE 2"
     },
-    "Hummel Joneq White/Black Erkek Spor Ayakkabı": {
+    "hummel joneq white/black erkek spor ayakkabı": {
       en: "Hummel Joneq White/Black Men's Sneakers",
       ru: "Мужские кроссовки Hummel Joneq White/Black"
     },
-    "JABOR Kız Çocuk Nakışlı Bisiklet Yaka Comfort Mavi Eşofman Takımı": {
+    "jabor kız çocuk nakışlı bisiklet yaka comfort mavi eşofman takımı": {
       en: "JABOR Girls' Embroidered Crew Neck Blue Tracksuit",
       ru: "JABOR синий детский костюм с вышивкой"
     },
-    "Kız Çocuk Peluş Unicorn %100 Pamuk Kalın Siyah Eşofman Takım": {
+    "kız çocuk peluş unicorn %100 pamuk kalın siyah eşofman takım": {
       en: "Girls' Plush Unicorn 100% Cotton Black Tracksuit",
       ru: "Чёрный детский хлопковый костюм с единорогом"
     },
-    "Pembe Çiçekli Kız Çocuk Yeşil Eşofman Takım": {
+    "pembe çiçekli kız çocuk yeşil eşofman takım": {
       en: "Girls' Pink Floral Green Tracksuit",
       ru: "Зелёный костюм для девочек с розовыми цветами"
     },
-    "Puma Court Classic Clean Sneaker": {
+    "puma court classic clean sneaker": {
       en: "Puma Court Classic Clean Sneaker",
       ru: "Кроссовки Puma Court Classic Clean"
     },
-    "Puma Essentials Raglan Crew Set Bebek Eşofman Takımı": {
+    "puma essentials raglan crew set bebek eşofman takımı": {
       en: "Puma Essentials Raglan Crew Baby Tracksuit",
       ru: "Детский костюм Puma Essentials Raglan Crew"
     },
-    "Soundcore R50i NC Bluetooth Kulaklık": {
+    "soundcore r50i nc bluetooth kulaklık": {
       en: "Soundcore R50i NC Bluetooth Earbuds",
       ru: "Беспроводные наушники Soundcore R50i NC"
     },
-    "TIMSHEL Kapüşonlu Hoodie Sweatshirt Şardonlu": {
+    "timshel kapüşonlu hoodie sweatshirt şardonlu": {
       en: "TIMSHEL Fleece Hooded Sweatshirt",
       ru: "Толстовка с капюшоном TIMSHEL с начёсом"
     },
-    "Tommy Hilfiger Erkek Temel Pamuklu Yuvarlak Yaka Kazak": {
+    "tommy hilfiger erkek temel pamuklu yuvarlak yaka kazak": {
       en: "Tommy Hilfiger Men's Cotton Crew Neck Sweater",
       ru: "Tommy Hilfiger мужской хлопковый свитер"
     },
-    "adidas Erkek Ultrarun 5 TR Ayakkabı": {
+    "adidas erkek ultrarun 5 tr ayakkabı": {
       en: "adidas Men's Ultrarun 5 TR Shoes",
       ru: "Мужские кроссовки adidas Ultrarun 5 TR"
     },
-    "adidas GRAND COURT BASE 2.0 Erkek": {
+    "adidas grand court base 2.0 erkek": {
       en: "adidas Grand Court Base 2.0 Men's",
       ru: "Мужские кеды adidas Grand Court Base 2.0"
     },
-    "Sony PlayStation 5 Slim Digital (825 GB)": {
+    "sony playstation 5 slim digital (825 gb)": {
       en: "Sony PlayStation 5 Slim Digital (825 GB)",
       ru: "Sony PlayStation 5 Slim Digital (825 ГБ)"
     },
-    "Dyson Airwrap i.d. Saç Şekillendirme Seti": {
+    "dyson airwrap i.d. saç şekillendirme seti": {
       en: "Dyson Airwrap i.d. Hair Styling Set",
       ru: "Стайлер для волос Dyson Airwrap i.d."
     },
-    "Moodix KO23NB1701 ANC Bluetooth Kulaküstü Kulaklık": {
+    "moodix ko23nb1701 anc bluetooth kulaküstü kulaklık": {
       en: "Moodix KO23NB1701 ANC Over-Ear Headphones",
       ru: "Накладные наушники Moodix KO23NB1701 ANC"
     },
-    "UygunTarz Oversize Fermuarlı Kapüşonlu Takım": {
+    "uyguntarz oversize fermuarlı kapüşonlu takım": {
       en: "UygunTarz Oversize Zip-Up Hoodie Set",
       ru: "Спортивный костюм оверсайз на молнии UygunTarz"
     },
-    "Uyguntarz Tokyo Baskılı Oversize Sweatshirt": {
+    "uyguntarz tokyo baskılı oversize sweatshirt": {
       en: "Uyguntarz Tokyo Print Oversize Sweatshirt",
       ru: "Толстовка оверсайз Uyguntarz с принтом Tokyo"
     },
-    "Uyguntarz Kişi2 Baskılı Oversize Sweatshirt": {
+    "uyguntarz i̇kigöz baskılı oversize sweatshirt": {
       en: "Uyguntarz Graphic Print Oversize Sweatshirt",
       ru: "Толстовка оверсайз Uyguntarz с принтом"
     },
-    "Centlee America Oversize Kapüşonlu Sweatshirt": {
+    "uyguntarz ikigöz baskılı oversize sweatshirt": {
+      en: "Uyguntarz Graphic Print Oversize Sweatshirt",
+      ru: "Толстовка оверсайз Uyguntarz с принтом"
+    },
+    "centlee america oversize kapüşonlu sweatshirt": {
       en: "Centlee America Oversize Hooded Sweatshirt",
       ru: "Толстовка оверсайз с капюшоном Centlee America"
     },
-    "Mavi Kapüşonlu Kahverengi Oversize Ceket": {
+    "mavi kapüşonlu kahverengi oversize ceket": {
       en: "Mavi Hooded Brown Oversize Jacket",
       ru: "Коричневая куртка оверсайз с капюшоном Mavi"
     },
-    "Cervus Elora Kadın Oversize Eşofman Takımı": {
+    "cervus elora kadın oversize eşofman takımı": {
       en: "Cervus Elora Women's Oversize Tracksuit",
       ru: "Женский костюм оверсайз Cervus Elora"
     },
-    "adidas Advantage Base 2.0 Kadın Spor Ayakkabı": {
+    "adidas advantage base 2.0 kadın spor ayakkabı": {
       en: "adidas Advantage Base 2.0 Women's Sneakers",
       ru: "Женские кроссовки adidas Advantage Base 2.0"
     },
-    "ASUS ROG Pelta Kablosuz Gaming Kulaklık": {
+    "asus rog pelta kablosuz gaming kulaklık": {
       en: "ASUS ROG Pelta Wireless Gaming Headset",
       ru: "Беспроводная игровая гарнитура ASUS ROG Pelta"
     }
   };
 
-  const norm = str => (str || "").replace(/\s+/g, " ").trim();
+  const norm = str => (str || "").replace(/\s+/g, " ").trim().toLowerCase();
 
   function detectLang() {
     const htmlLang = (document.documentElement.lang || "").toLowerCase();
     if (htmlLang.startsWith("ru")) return "ru";
     if (htmlLang.startsWith("en")) return "en";
     if (htmlLang.startsWith("tr")) return "tr";
-    const txt = document.body ? document.body.innerText : "";
-    if (txt.includes("Одежда") || txt.includes("Электроника") || txt.includes("Смотреть →")) return "ru";
-    if (txt.includes("Clothing") || txt.includes("Electronics") || txt.includes("View Deal →")) return "en";
+    const stored = (localStorage.getItem("lang") || localStorage.getItem("nexorin_lang") || "").toLowerCase();
+    if (stored.startsWith("ru")) return "ru";
+    if (stored.startsWith("en")) return "en";
+    if (stored.startsWith("tr")) return "tr";
     return "tr";
   }
 
@@ -2258,7 +2265,7 @@ window.addEventListener("load",function(){
     const n = norm(text);
     if (i18nMap[n]) return n;
     for (const k of Object.keys(i18nMap)) {
-      if (k.length > 10 && (n.startsWith(k) || k.startsWith(n))) return k;
+      if (k.length > 8 && (n.startsWith(k) || k.startsWith(n))) return k;
     }
     return null;
   }
@@ -2270,19 +2277,21 @@ window.addEventListener("load",function(){
     const lang = detectLang();
     document.querySelectorAll("h3, button, a, span, div").forEach(el => {
       if (el.children.length > 0) return;
-      const cur = norm(el.textContent);
+      const raw = el.textContent;
+      const cur = norm(raw);
       if (!cur) return;
 
       if (!el.dataset.origKey) {
         const key = findKey(cur);
         if (key) {
           el.dataset.origKey = key;
-          el.dataset.origText = el.textContent;
+          el.dataset.origText = raw;
         }
       }
       if (el.dataset.origKey) {
         const key = el.dataset.origKey;
-        const target = lang === "ru" ? i18nMap[key].ru : (lang === "en" ? i18nMap[key].en : el.dataset.origText);
+        const entry = i18nMap[key];
+        const target = lang === "ru" ? entry.ru : (lang === "en" ? entry.en : (entry.tr || el.dataset.origText));
         if (target && el.textContent !== target) {
           el.textContent = target;
         }
@@ -2294,7 +2303,7 @@ window.addEventListener("load",function(){
   const obs = new MutationObserver(() => applyLang());
   window.addEventListener("load", () => {
     applyLang();
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["lang"] });
   });
   document.addEventListener("click", () => {
     setTimeout(applyLang, 50);
