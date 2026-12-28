@@ -2070,46 +2070,232 @@ window.addEventListener("load",function(){
 </script>
 
 
+
 <script>
 (function(){
-  const ruMap = {
-    "Çocuk": "Дети",
-    "İncele →": "Смотреть →",
-    "Ücretsiz": "Бесплатно",
-    "AFFİLİATE": "ПАРТНЁРКА",
-    "YAPAY ZEKA & ARAÇLAR": "ИИ И ИНСТРУМЕНТЫ",
-    "ÜCRETSİZ KAYNAKLAR": "БЕСПЛАТНЫЕ РЕСУРСЫ",
-    "77 Quick & Easy Keto Recipes | E-kitap": "77 быстрых кето-рецептов | Электронная книга",
-    "Faceless YouTube Automation | E-kitap": "Автоматизация YouTube без лица | Электронная книга",
-    "Fitness After 40 | E-books": "Фитнес после 40 | Электронные книги",
-    "30 Day Life Reset Planner | Video Kurs & Planlayıcı": "Планер перезагрузки на 30 дней | Видеокурс и планер",
-    "Remove.bg | Tek Tıkla Arka Plan Silme Aracı": "Remove.bg | Удаление фона в один клик",
-    "Notion | Hepsi Bir Arada Planlayıcı & Not Uygulaması": "Notion | Универсальный планер и заметки",
-    "Tommy Hilfiger Erkek Temel Pamuklu Yuvarlak Yaka Kazak": "Tommy Hilfiger мужской хлопковый свитер"
+  const i18nMap = {
+    // UI / Butonlar / Rozetler
+    "Çocuk": { en: "Kids", ru: "Дети" },
+    "İncele →": { en: "View →", ru: "Смотреть →" },
+    "Ücretsiz": { en: "Free", ru: "Бесплатно" },
+    "AFFİLİATE": { en: "AFFILIATE", ru: "ПАРТНЁРКА" },
+    "YAPAY ZEKA & ARAÇLAR": { en: "AI & TOOLS", ru: "ИИ И ИНСТРУМЕНТЫ" },
+    "ÜCRETSİZ KAYNAKLAR": { en: "FREE RESOURCES", ru: "БЕСПЛАТНЫЕ РЕСУРСЫ" },
+
+    // Global (USD) Urunler
+    "77 Quick & Easy Keto Recipes | E-kitap": {
+      en: "77 Quick & Easy Keto Recipes | E-book",
+      ru: "77 быстрых кето-рецептов | Электронная книга"
+    },
+    "Faceless YouTube Automation | E-kitap": {
+      en: "Faceless YouTube Automation | E-book",
+      ru: "Автоматизация YouTube без лица | Электронная книга"
+    },
+    "Fitness After 40 | E-books": {
+      en: "Fitness After 40 | E-books",
+      ru: "Фитнес после 40 | Электронные книги"
+    },
+    "30 Day Life Reset Planner | Video Kurs & Planlayıcı": {
+      en: "30 Day Life Reset Planner | Video Course & Planner",
+      ru: "Планер перезагрузки на 30 дней | Видеокурс и планер"
+    },
+    "Remove.bg | Tek Tıkla Arka Plan Silme Aracı": {
+      en: "Remove.bg | One-Click Background Remover",
+      ru: "Remove.bg | Удаление фона в один клик"
+    },
+    "Notion | Hepsi Bir Arada Planlayıcı & Not Uygulaması": {
+      en: "Notion | All-in-One Planner & Notes App",
+      ru: "Notion | Универсальный планер и заметки"
+    },
+    "CapCut | Hızlı Video Düzenleme & Altyazı Aracı": {
+      en: "CapCut | Fast Video Editing & Captions Tool",
+      ru: "CapCut | Быстрый монтаж видео и субтитры"
+    },
+    "Canva | Hazır Tasarım & Sosyal Medya Şablonları": {
+      en: "Canva | Ready Designs & Social Media Templates",
+      ru: "Canva | Готовые дизайны и шаблоны для соцсетей"
+    },
+    "ChatGPT | Yapay Zeka Asistanı & İçerik Üretici": {
+      en: "ChatGPT | AI Assistant & Content Creator",
+      ru: "ChatGPT | ИИ-ассистент и генератор контента"
+    },
+    "870 ChatGPT Prompts | Satış Ortaklığı & Pazarlama Paketi": {
+      en: "870 ChatGPT Prompts | Affiliate & Marketing Pack",
+      ru: "870 промптов ChatGPT | Пакет для маркетинга"
+    },
+    "Etsy Starter Kit | Yeni Başlayanlar İçin": {
+      en: "Etsy Starter Kit | For Beginners",
+      ru: "Стартовый набор Etsy | Для начинающих"
+    },
+
+    // Turkiye (TRY) Urunler
+    "Tommy Hilfiger Erkek Temel Pamuklu Yuvarlak Yaka Kazak": {
+      en: "Tommy Hilfiger Men's Cotton Crew Neck Sweater",
+      ru: "Tommy Hilfiger мужской хлопковый свитер"
+    },
+    "Puma Court Classic Clean Sneaker": {
+      en: "Puma Court Classic Clean Sneaker",
+      ru: "Кроссовки Puma Court Classic Clean"
+    },
+    "Hummel Joneq White/Black Erkek Spor Ayakkabı": {
+      en: "Hummel Joneq White/Black Men's Sneakers",
+      ru: "Мужские кроссовки Hummel Joneq White/Black"
+    },
+    "TIMSHEL Kapüşonlu Hoodie Sweatshirt Şardonlu": {
+      en: "TIMSHEL Fleece Hooded Sweatshirt",
+      ru: "Толстовка с капюшоном TIMSHEL с начёсом"
+    },
+    "adidas Erkek Ultrarun 5 TR Ayakkabı": {
+      en: "adidas Men's Ultrarun 5 TR Shoes",
+      ru: "Мужские кроссовки adidas Ultrarun 5 TR"
+    },
+    "Crocs Crocband Unisex Terlik": {
+      en: "Crocs Crocband Unisex Clogs",
+      ru: "Унисекс сабо Crocs Crocband"
+    },
+    "Kız Çocuk Peluş Unicorn %100 Pamuk Kalın Siyah Eşofman Takım": {
+      en: "Girls' Plush Unicorn 100% Cotton Black Tracksuit",
+      ru: "Чёрный детский хлопковый костюм с единорогом"
+    },
+    "JABOR Kız Çocuk Nakışlı Bisiklet Yaka Comfort Mavi Eşofman Takımı": {
+      en: "JABOR Girls' Embroidered Crew Neck Blue Tracksuit",
+      ru: "JABOR синий детский костюм с вышивкой"
+    },
+    "DeFacto Erkek Çocuk Regular Fit Kapüşonlu Sweatshirt": {
+      en: "DeFacto Boys' Regular Fit Hooded Sweatshirt",
+      ru: "Толстовка с капюшоном DeFacto для мальчиков"
+    },
+    "Puma Essentials Raglan Crew Set Bebek Eşofman Takımı": {
+      en: "Puma Essentials Raglan Crew Baby Tracksuit",
+      ru: "Детский костюм Puma Essentials Raglan Crew"
+    },
+    "Pembe Çiçekli Kız Çocuk Yeşil Eşofman Takım": {
+      en: "Girls' Pink Floral Green Tracksuit",
+      ru: "Зелёный костюм для девочек с розовыми цветами"
+    },
+    "DeFacto Regular Fit Kapüşonlu Sweatshirt Erkek Çocuk": {
+      en: "DeFacto Regular Fit Boys' Hooded Sweatshirt",
+      ru: "Толстовка DeFacto с капюшоном для мальчиков"
+    },
+    "adidas GRAND COURT BASE 2.0 Erkek": {
+      en: "adidas Grand Court Base 2.0 Men's",
+      ru: "Мужские кеды adidas Grand Court Base 2.0"
+    },
+    "BAXTER Erkek Dik Yakalı Fermuarlı Sweatshirt": {
+      en: "BAXTER Men's Stand Collar Zip Sweatshirt",
+      ru: "Мужская толстовка на молнии BAXTER"
+    },
+    "Soundcore R50i NC Bluetooth Kulaklık": {
+      en: "Soundcore R50i NC Bluetooth Earbuds",
+      ru: "Беспроводные наушники Soundcore R50i NC"
+    },
+    "HUAWEI FreeBuds SE 2 Bluetooth Kulaklık": {
+      en: "HUAWEI FreeBuds SE 2 Bluetooth Earbuds",
+      ru: "Беспроводные наушники HUAWEI FreeBuds SE 2"
+    },
+    "Sony PlayStation 5 Slim Digital (825 GB)": {
+      en: "Sony PlayStation 5 Slim Digital (825 GB)",
+      ru: "Sony PlayStation 5 Slim Digital (825 ГБ)"
+    },
+    "Dyson Airwrap i.d. Saç Şekillendirme Seti": {
+      en: "Dyson Airwrap i.d. Hair Styling Set",
+      ru: "Стайлер для волос Dyson Airwrap i.d."
+    },
+    "Moodix KO23NB1701 ANC Bluetooth Kulaküstü Kulaklık": {
+      en: "Moodix KO23NB1701 ANC Over-Ear Headphones",
+      ru: "Накладные наушники Moodix KO23NB1701 ANC"
+    },
+    "UygunTarz Oversize Fermuarlı Kapüşonlu Takım": {
+      en: "UygunTarz Oversize Zip-Up Hoodie Set",
+      ru: "Спортивный костюм оверсайз на молнии UygunTarz"
+    },
+    "Uyguntarz Tokyo Baskılı Oversize Sweatshirt": {
+      en: "Uyguntarz Tokyo Print Oversize Sweatshirt",
+      ru: "Толстовка оверсайз Uyguntarz с принтом Tokyo"
+    },
+    "Uyguntarz Kişi2 Baskılı Oversize Sweatshirt": {
+      en: "Uyguntarz Graphic Print Oversize Sweatshirt",
+      ru: "Толстовка оверсайз Uyguntarz с принтом"
+    },
+    "Centlee America Oversize Kapüşonlu Sweatshirt": {
+      en: "Centlee America Oversize Hooded Sweatshirt",
+      ru: "Толстовка оверсайз с капюшоном Centlee America"
+    },
+    "Mavi Kapüşonlu Kahverengi Oversize Ceket": {
+      en: "Mavi Hooded Brown Oversize Jacket",
+      ru: "Коричневая куртка оверсайз с капюшоном Mavi"
+    },
+    "Cervus Elora Kadın Oversize Eşofman Takımı": {
+      en: "Cervus Elora Women's Oversize Tracksuit",
+      ru: "Женский костюм оверсайз Cervus Elora"
+    },
+    "adidas Advantage Base 2.0 Kadın Spor Ayakkabı": {
+      en: "adidas Advantage Base 2.0 Women's Sneakers",
+      ru: "Женские кроссовки adidas Advantage Base 2.0"
+    },
+    "ASUS ROG Pelta Kablosuz Gaming Kulaklık": {
+      en: "ASUS ROG Pelta Wireless Gaming Headset",
+      ru: "Беспроводная игровая гарнитура ASUS ROG Pelta"
+    }
   };
 
-  function applyCardLang() {
-    const htmlLang = (document.documentElement.lang || "").toLowerCase();
-    const isRu = htmlLang === "ru" || document.body.innerText.includes("Одежда") || document.body.innerText.includes("Электроника");
+  const norm = str => (str || "").replace(/\s+/g, " ").trim();
 
+  function detectLang() {
+    const htmlLang = (document.documentElement.lang || "").toLowerCase();
+    if (htmlLang.startsWith("ru")) return "ru";
+    if (htmlLang.startsWith("en")) return "en";
+    if (htmlLang.startsWith("tr")) return "tr";
+    const txt = document.body ? document.body.innerText : "";
+    if (txt.includes("Одежда") || txt.includes("Электроника") || txt.includes("Смотреть →")) return "ru";
+    if (txt.includes("Clothing") || txt.includes("Electronics") || txt.includes("View Deal →")) return "en";
+    return "tr";
+  }
+
+  function findKey(text) {
+    const n = norm(text);
+    if (i18nMap[n]) return n;
+    for (const k of Object.keys(i18nMap)) {
+      if (k.length > 12 && n.startsWith(k)) return k;
+    }
+    return null;
+  }
+
+  function applyLang() {
+    const lang = detectLang();
     document.querySelectorAll("h3, button, a, span, div").forEach(el => {
       if (el.children.length > 0) return;
-      const cur = el.textContent.trim();
+      const cur = norm(el.textContent);
       if (!cur) return;
 
-      if (!el.dataset.origText && ruMap[cur]) {
-        el.dataset.origText = cur;
+      if (!el.dataset.origKey) {
+        const key = findKey(cur);
+        if (key) {
+          el.dataset.origKey = key;
+          el.dataset.origText = el.textContent;
+        }
       }
-      if (isRu && el.dataset.origText && ruMap[el.dataset.origText]) {
-        el.textContent = ruMap[el.dataset.origText];
-      } else if (!isRu && el.dataset.origText) {
-        el.textContent = el.dataset.origText;
+      if (el.dataset.origKey) {
+        const key = el.dataset.origKey;
+        if (lang === "ru" && i18nMap[key].ru) {
+          el.textContent = i18nMap[key].ru;
+        } else if (lang === "en" && i18nMap[key].en) {
+          el.textContent = i18nMap[key].en;
+        } else {
+          el.textContent = el.dataset.origText;
+        }
       }
     });
   }
 
-  document.addEventListener("click", () => setTimeout(applyCardLang, 150));
-  window.addEventListener("load", () => setTimeout(applyCardLang, 300));
+  document.addEventListener("click", () => {
+    setTimeout(applyLang, 80);
+    setTimeout(applyLang, 250);
+  });
+  window.addEventListener("load", () => {
+    setTimeout(applyLang, 150);
+    setTimeout(applyLang, 500);
+  });
 })();
 </script>
 
