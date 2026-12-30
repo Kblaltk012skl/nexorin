@@ -50,7 +50,6 @@
       padding: 0 20px;
     }
 
-    /* Üst Bilgi Şeridi */
     .topbar {
       border-bottom: 1px solid var(--border);
       background: #0e0c09;
@@ -60,7 +59,6 @@
       padding: 8px 16px;
     }
 
-    /* Header / Navbar */
     header {
       position: sticky;
       top: 0;
@@ -165,7 +163,6 @@
       color: var(--gold-light);
     }
 
-    /* Hero Bölümü */
     .hero {
       padding: 72px 0 56px;
       background:
@@ -209,7 +206,6 @@
       gap: 12px;
     }
 
-    /* 3'lü Özellik Şeridi */
     .highlights {
       border-bottom: 1px solid var(--border);
       background: #100e0a;
@@ -235,7 +231,6 @@
       color: var(--muted);
     }
 
-    /* Bölüm Genel Stilleri */
     section {
       padding: 68px 0;
     }
@@ -258,18 +253,18 @@
       font-size: 15px;
     }
 
-    /* Hizmetler Grid */
+    /* Hizmetler Grid (Görselli) */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
     }
 
     .service-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 28px 24px;
+      border-radius: 8px;
+      overflow: hidden;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
 
@@ -278,33 +273,60 @@
       border-color: var(--gold);
     }
 
-    .service-icon {
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
+    .service-media {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      overflow: hidden;
+      background: #1a1711;
+    }
+
+    .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85);
+      transition: transform 0.35s ease;
+    }
+
+    .service-card:hover .service-media img {
+      transform: scale(1.04);
+    }
+
+    .service-icon-overlay {
+      position: absolute;
+      left: 16px;
+      bottom: 12px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--gold);
+      border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--gold-light);
-      font-size: 20px;
-      margin-bottom: 18px;
-      background: rgba(212, 166, 68, 0.06);
+      font-size: 18px;
+      background: rgba(11, 10, 8, 0.82);
+      backdrop-filter: blur(4px);
     }
 
-    .service-card h3 {
+    .service-body {
+      padding: 20px 22px 24px;
+    }
+
+    .service-body h3 {
       font-family: 'Playfair Display', Georgia, serif;
       font-size: 22px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       color: var(--text);
     }
 
-    .service-card p {
+    .service-body p {
       font-size: 14px;
       color: var(--muted);
     }
 
-    /* Kalite / Hakkımızda Bölümü */
     .about-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -354,7 +376,6 @@
       flex-shrink: 0;
     }
 
-    /* Nasıl Çalışıyoruz? (01-04) */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -389,7 +410,6 @@
       color: var(--muted);
     }
 
-    /* İletişim / Teklif Bölümü */
     .contact-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -437,7 +457,6 @@
       gap: 12px;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
       padding: 24px 0;
@@ -495,7 +514,6 @@
   </header>
 
   <main>
-    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <div class="eyebrow">SAĞLAM ZEMİNLER · GÜÇLÜ YAPILAR</div>
@@ -511,7 +529,6 @@
       </div>
     </section>
 
-    <!-- Öne Çıkanlar -->
     <div class="highlights">
       <div class="container highlights-grid">
         <div class="highlight-item">
@@ -529,7 +546,6 @@
       </div>
     </div>
 
-    <!-- Hizmetler -->
     <section id="hizmetler">
       <div class="container">
         <div class="section-head">
@@ -543,40 +559,74 @@
 
         <div class="services-grid">
           <div class="service-card">
-            <div class="service-icon">✦</div>
-            <h3>Beton Silme &amp; Parlatma</h3>
-            <p>Beton yüzeylerin kontrollü şekilde işlenmesi ve pürüzsüz, parlak bir görünüm kazanması için uygulamalar.</p>
+            <div class="service-media">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Beton Silme ve Parlatma" loading="lazy">
+              <div class="service-icon-overlay">✦</div>
+            </div>
+            <div class="service-body">
+              <h3>Beton Silme &amp; Parlatma</h3>
+              <p>Beton yüzeylerin kontrollü şekilde işlenmesi ve pürüzsüz, parlak bir görünüm kazanması için uygulamalar.</p>
+            </div>
           </div>
+
           <div class="service-card">
-            <div class="service-icon">▦</div>
-            <h3>Endüstriyel Zeminler</h3>
-            <p>Atölye ve üretim alanlarının günlük kullanım ihtiyaçlarına göre zemin hazırlığı ve yüzey iyileştirme.</p>
+            <div class="service-media">
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="Endüstriyel Zeminler" loading="lazy">
+              <div class="service-icon-overlay">▦</div>
+            </div>
+            <div class="service-body">
+              <h3>Endüstriyel Zeminler</h3>
+              <p>Atölye ve üretim alanlarının günlük kullanım ihtiyaçlarına göre zemin hazırlığı ve yüzey iyileştirme.</p>
+            </div>
           </div>
+
           <div class="service-card">
-            <div class="service-icon">⌂</div>
-            <h3>Otopark Zeminleri</h3>
-            <p>Otoparklarda temiz, düzenli ve bakımı kolay yüzeyler için profesyonel zemin uygulamaları.</p>
+            <div class="service-media">
+              <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=80" alt="Otopark Zeminleri" loading="lazy">
+              <div class="service-icon-overlay">⌂</div>
+            </div>
+            <div class="service-body">
+              <h3>Otopark Zeminleri</h3>
+              <p>Otoparklarda temiz, düzenli ve bakımı kolay yüzeyler için profesyonel zemin uygulamaları.</p>
+            </div>
           </div>
+
           <div class="service-card">
-            <div class="service-icon">▤</div>
-            <h3>Fabrika Zeminleri</h3>
-            <p>Geniş alanlarda iş akışını ve kullanım yoğunluğunu dikkate alan uygulama planlaması.</p>
+            <div class="service-media">
+              <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=900&q=80" alt="Fabrika Zeminleri" loading="lazy">
+              <div class="service-icon-overlay">▤</div>
+            </div>
+            <div class="service-body">
+              <h3>Fabrika Zeminleri</h3>
+              <p>Geniş alanlarda iş akışını ve kullanım yoğunluğunu dikkate alan uygulama planlaması.</p>
+            </div>
           </div>
+
           <div class="service-card">
-            <div class="service-icon">▣</div>
-            <h3>Depo Zeminleri</h3>
-            <p>Depolama ve lojistik alanlarında işlevselliği destekleyen zemin yüzeyi çözümleri.</p>
+            <div class="service-media">
+              <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=80" alt="Depo Zeminleri" loading="lazy">
+              <div class="service-icon-overlay">▣</div>
+            </div>
+            <div class="service-body">
+              <h3>Depo Zeminleri</h3>
+              <p>Depolama ve lojistik alanlarında işlevselliği destekleyen zemin yüzeyi çözümleri.</p>
+            </div>
           </div>
+
           <div class="service-card">
-            <div class="service-icon">◇</div>
-            <h3>Ticari Alanlar</h3>
-            <p>Mağaza, showroom ve diğer ticari mekânlarda modern ve dikkat çekici zemin görünümü.</p>
+            <div class="service-media">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" alt="Ticari Alanlar" loading="lazy">
+              <div class="service-icon-overlay">◇</div>
+            </div>
+            <div class="service-body">
+              <h3>Ticari Alanlar</h3>
+              <p>Mağaza, showroom ve diğer ticari mekânlarda modern ve dikkat çekici zemin görünümü.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Hakkımızda / Kalite -->
     <section>
       <div class="container">
         <div class="about-box">
@@ -600,7 +650,6 @@
       </div>
     </section>
 
-    <!-- Süreç -->
     <section>
       <div class="container">
         <div class="section-head">
@@ -634,7 +683,6 @@
       </div>
     </section>
 
-    <!-- İletişim -->
     <section id="iletisim">
       <div class="container">
         <div class="section-head">
@@ -661,7 +709,6 @@
           </div>
 
           <div class="contact-actions">
-            <!-- Numarayı 905322892527 formatında değiştir -->
             <a href="https://wa.me/905322892527?text=Merhaba%2C%20beton%20silme%20ve%20parlatma%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn-gold">
               WhatsApp ile Teklif Alın
             </a>
