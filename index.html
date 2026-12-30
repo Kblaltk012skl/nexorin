@@ -1,2327 +1,683 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta name='impact-site-verification' value='61c80e13-d337-45cb-80d9-5a383050c641'>
-<title>Nexorin - Türkiye Fırsat, Giyim &amp; Dijital Ürün Vitrini</title>
-<meta name="description" content="Özenle seçilmiş çocuk giyim, oversize sweatshirt, eşofman takımları, indirimli fırsatlar ve dijital AI araçları tek bir vitrinde. Türkiye'nin dijital ve giyim fırsatları Nexorin'de." />
-<meta name="keywords" content="Nexorin, çocuk giyim, oversize sweatshirt, eşofman takımı, indirimli giyim, Türkiye fırsatları, dijital ürünler, AI araçları, yapay zeka araçları" />
-<meta name="robots" content="index, follow" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="Nexorin - Türkiye Fırsat, Giyim &amp; Dijital Ürün Vitrini" />
-<meta property="og:description" content="Özenle seçilmiş çocuk giyim, oversize sweatshirt, eşofman takımları, indirimli fırsatlar ve dijital AI araçları tek bir vitrinde." />
-<meta property="og:url" content="https://kblaltk012skl.github.io/nexorin/" />
-<meta property="og:site_name" content="Nexorin" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Nexorin - Türkiye Fırsat, Giyim &amp; Dijital Ürün Vitrini" />
-<meta name="twitter:description" content="Çocuk giyim, oversize sweatshirt, eşofman takımları, indirimli fırsatlar ve dijital AI araçları tek bir vitrinde." />
-<script id="nx-seo-jsonld" type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Nexorin",
-  "url": "https://kblaltk012skl.github.io/nexorin/",
-  "description": "Özenle seçilmiş çocuk giyim, oversize sweatshirt, eşofman takımları, indirimli fırsatlar ve dijital AI araçları vitrini.",
-  "inLanguage": "tr-TR"
-}
-</script>
-
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#7c3aed" />
-
-  <!-- Site Adı (Google'ın "GitHub Pages documentation" yerine göstereceği isim) -->
-  <meta name="application-name" content="Nexorin" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Nexorin",
-    "url": "https://kblaltk012skl.github.io/nexorin/"
-  }
-  </script>
-    <!-- Logo / Favicon ve Paylaşım Görseli -->
-  <link rel="icon" type="image/png" sizes="192x192" href="https://kblaltk012skl.github.io/nexorin/nexorin-logo.png" />
-  <link rel="apple-touch-icon" href="https://kblaltk012skl.github.io/nexorin/nexorin-logo.png" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adem Kaya İnşaat | Beton Silme & Parlatma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0a12;
-      --surface: #141222;
-      --surface-2: #1c1930;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f2f8;
-      --muted: #a09cb8;
-      --primary: #7c3aed;
-      --primary-hover: #6d28d9;
-      --accent: #a855f7;
-      --danger: #ef4444;
-      --success: #10b981;
-      --radius: 16px;
+      --bg: #0b0a08;
+      --bg-card: #14120e;
+      --bg-card-hover: #1b1812;
+      --gold: #d4a644;
+      --gold-light: #f0cf7b;
+      --gold-dark: #a67c25;
+      --text: #f5f2ea;
+      --muted: #b5ae9e;
+      --border: rgba(212, 166, 68, 0.25);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #1e1438 0%, var(--bg) 45%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.5;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Duyuru Bandı */
-    .announcement {
-      background: linear-gradient(90deg, #5b21b6, #7c3aed, #9333ea);
-      color: #fff;
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Üst Bilgi Şeridi */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: #0e0c09;
+      font-size: 13px;
+      color: var(--muted);
       text-align: center;
-      font-size: 0.85rem;
-      font-weight: 500;
       padding: 8px 16px;
-      letter-spacing: 0.2px;
     }
 
-    /* Header */
+    /* Header / Navbar */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(11, 10, 18, 0.82);
-      backdrop-filter: blur(14px);
+      z-index: 50;
+      background: rgba(11, 10, 8, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
     }
-    .nav-inner {
-      max-width: 1180px;
-      margin: 0 auto;
+
+    .nav {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      background: linear-gradient(135deg, #fff, #c4b5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-decoration: none;
-    }
-    .search-wrap {
-      flex: 1;
-      min-width: 200px;
-      max-width: 420px;
-    }
-    .search-wrap input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .search-wrap input:focus { border-color: var(--accent); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    /* Butonlar */
-    .btn {
-      border: none;
-      cursor: pointer;
-      border-radius: 10px;
-      padding: 9px 15px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
+    .logo-diamond {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--gold);
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .logo-diamond span {
+      transform: rotate(-45deg);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text {
+      line-height: 1.15;
+    }
+
+    .brand-text .name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text);
+    }
+
+    .brand-text .sub {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .btn-gold {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-    }
-    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { background: var(--surface-2); border-color: rgba(255,255,255,0.2); }
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.12);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-    .btn-danger:hover { background: rgba(239, 68, 68, 0.22); }
-    .btn-full { width: 100%; padding: 12px; font-size: 0.95rem; }
-
-    /* Ana Alan */
-    main {
-      flex: 1;
-      max-width: 1180px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-
-    /* Hero & Filtreler */
-    .hero {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-    .hero h1 {
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-    .hero p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto;
-      font-size: 0.98rem;
-    }
-
-    .filters {
-      display: flex;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 24px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .chip {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.86rem;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #14110a;
       font-weight: 600;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 4px;
+      border: none;
       cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-    .chip:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
-    .chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    /* Ürün Grid */
-    .grid {
+    .btn-gold:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    /* Hero Bölümü */
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212, 166, 68, 0.14), transparent 45%),
+        linear-gradient(180deg, rgba(11, 10, 8, 0.85), rgba(11, 10, 8, 1));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(34px, 6vw, 56px);
+      line-height: 1.12;
+      font-weight: 700;
+      max-width: 720px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 3'lü Özellik Şeridi */
+    .highlights {
+      border-bottom: 1px solid var(--border);
+      background: #100e0a;
+    }
+
+    .highlights-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 28px 0;
+      text-align: center;
+    }
+
+    .highlight-item h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .highlight-item p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Bölüm Genel Stilleri */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Hizmetler Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 18px;
     }
-    .card {
-      background: var(--surface);
+
+    .service-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(168, 85, 247, 0.45);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
-    .card-cover {
-      height: 155px;
-      width: 100%;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      padding: 12px;
-      background-size: cover;
-      background-position: center;
-    }
-    .badge {
-      background: rgba(11, 10, 18, 0.78);
-      backdrop-filter: blur(6px);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-    .card-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
-    .card-title {
-      font-size: 1.03rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.35;
-    }
-    .card-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .card-footer {
-      margin-top: auto;
-      padding-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .price {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: #c4b5fd;
-    }
-    .card-cta {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
+      border-radius: 6px;
+      padding: 28px 24px;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    /* Boş / Yükleniyor */
-    .state-box {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 60px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
+    .service-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold);
     }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(5, 4, 10, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      color: var(--gold-light);
+      font-size: 20px;
+      margin-bottom: 18px;
+      background: rgba(212, 166, 68, 0.06);
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 20px;
-      width: 100%;
-      max-width: 460px;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
-      position: relative;
-      max-height: 92vh;
-      overflow-y: auto;
+
+    .service-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--text);
     }
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 5;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(11,10,18,0.75);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.15);
-      font-size: 1.1rem;
-      cursor: pointer;
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--muted);
     }
-    .modal-head {
-      padding: 20px 22px 10px;
+
+    /* Kalite / Hakkımızda Bölümü */
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 40px 28px;
+    }
+
+    .about-box h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4.5vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .about-box p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 720px;
+      margin-bottom: 14px;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 24px 0 30px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .checklist li {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-    }
-    .modal-head h2 { font-size: 1.25rem; font-weight: 800; }
-    .modal-body { padding: 16px 22px 22px; display: flex; flex-direction: column; gap: 12px; }
-    .modal-cover {
-      height: 190px;
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: flex-start;
-      padding: 14px;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text);
     }
 
-    /* Form Elemanları */
-    .form-input, .form-select, .form-textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 13px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      outline: none;
+    .check-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
     }
-    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--accent); }
-    .form-textarea { min-height: 78px; resize: vertical; }
-    .admin-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 
-    /* Toast */
-    #toast-container {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* Nasıl Çalışıyoruz? (01-04) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
-    .toast {
-      background: var(--surface-2);
+
+    .step-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      color: var(--text);
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      border-top: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 26px 20px;
     }
-    .toast.success { border-left-color: var(--success); }
-    .toast.error { border-left-color: var(--danger); }
+
+    .step-num {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .step-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* İletişim / Teklif Bölümü */
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 36px 24px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .contact-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .contact-card .desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .info-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 0;
+    }
+
+    .info-label {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .info-val {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .contact-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 24px 20px;
+      padding: 24px 0;
       text-align: center;
+      font-size: 13px;
       color: var(--muted);
-      font-size: 0.84rem;
     }
 
-    @media (max-width: 600px) {
-      .nav-inner { gap: 10px; }
-      .search-wrap { order: 3; max-width: 100%; width: 100%; }
-      .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .card-cover { height: 115px; }
-      .card-body { padding: 12px; }
-      .card-title { font-size: 0.9rem; }
-      .card-desc { display: none; }
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .about-box {
+        padding: 48px 44px;
+      }
+      .contact-card {
+        padding: 44px 40px;
+      }
     }
-  *, *::before, *::after { -webkit-tap-highlight-color: transparent !important; outline: none !important; -webkit-user-select: none; user-select: none; }
 
-.tabs-container { display: flex; gap: 12px; margin: 20px auto; max-width: 900px; padding: 4px; background: rgba(26, 21, 44, 0.6); border-radius: 14px; border: 1px solid rgba(138, 43, 226, 0.3); }
-.tab-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; background: transparent; border: none; border-radius: 10px; cursor: pointer; color: #b3b3cc; transition: all 0.3s ease; }
-.tab-btn.active { background: linear-gradient(135deg, #8a2be2 0%, #4b0082 100%); color: #fff; box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4); }
-.tab-icon { font-size: 1.3rem; }
-.tab-text { display: flex; flex-direction: column; align-items: flex-start; font-size: 0.85rem; }
-.tab-text strong { font-size: 0.95rem; }
-.tab-text span { font-size: 0.7rem; opacity: 0.75; }
-.tr-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; max-width: 1100px; margin: 20px auto; padding: 0 16px; }
-.tr-card { background: rgba(26, 21, 44, 0.85); border: 1px solid rgba(255, 102, 0, 0.35); border-radius: 14px; overflow: hidden; }
-.tr-card img { width: 100%; height: 160px; object-fit: contain; display: block; }
-.tr-badge { display: inline-block; margin: 10px 12px 0; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: bold; background: linear-gradient(135deg, #ff6000 0%, #ff8800 100%); color: #fff; }
-.tr-info { padding: 12px; color: #fff; }
-.tr-info h3 { font-size: 0.95rem; margin: 6px 0 12px; }
-.tr-action { display: flex; align-items: center; justify-content: space-between; }
-.tr-price { font-weight: bold; color: #ffae42; }
-.btn-tr { background: linear-gradient(135deg, #f27a1a 0%, #ff5722 100%); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: bold; text-decoration: none; }
-
-
-html, body { max-width: 100%; overflow-x: hidden; margin: 0; padding: 0; }
-*, *::before, *::after { box-sizing: border-box; }
-.tabs-container { width: calc(100% - 24px); max-width: 900px; margin: 16px auto; }
-.tr-grid { width: 100%; max-width: 1100px; margin: 16px auto; padding: 0 12px; box-sizing: border-box; grid-template-columns: repeat(2, 1fr); }
-@media (max-width: 480px) { .tr-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .tr-info h3 { font-size: 0.85rem; } }
-
-
-.tr-action { flex-direction: column; align-items: stretch; gap: 8px; }
-.tr-price { font-size: 1rem; text-align: left; }
-.btn-tr { text-align: center; white-space: nowrap; padding: 8px 10px; }
-
-
-.tr-card { display: flex; flex-direction: column; }
-.tr-action { margin-top: auto; }
-
-.tr-filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-.tr-filter-btn {
-  background: rgba(255, 255, 255, 0.06);
-  color: #e2e8f0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-.tr-filter-btn.active {
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
-  color: #fff;
-  border-color: transparent;
-}
-
-
-.tr-badge { align-self: flex-start; width: fit-content; }
-.tr-card { display: flex; flex-direction: column; height: 100%; }
-.tr-action { margin-top: auto; }
-
-
-.tr-filters {
-  grid-column: 1 / -1 !important;
-  display: flex;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
-  justify-content: flex-start !important;
-  align-items: center !important;
-  gap: 8px !important;
-  width: 100% !important;
-  height: auto !important;
-  margin: 0 0 12px 0 !important;
-}
-.tr-filter-btn {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  height: auto !important;
-  padding: 8px 16px !important;
-  line-height: 1.2 !important;
-}
-
-</style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QFT6SLKMHJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QFT6SLKMHJ');
-</script>
-<style>
-.product-card img, .card img {
-  object-fit: contain !important;
-  background: #ffffff !important;
-  padding: 10px !important;
-  box-sizing: border-box !important;
-}
-</style>
-<style id="nx-clean-ui">
-/* Üst duyuru şeridini kaldır */
-.top-banner, .announcement-bar, .banner, .promo-bar {
-  display: none !important;
-}
-/* Dil butonunu üstte temiz konumlandır */
-#nx-lang-wrap {
-  top: 10px !important;
-  left: 10px !important;
-}
-/* Navbar logosunun dil butonuyla çakışmaması için hafif boşluk */
-header, nav, .navbar {
-  padding-top: 42px !important;
-}
-</style>
-  <style>
-#nx-user-bar { padding: 6px 10px !important; margin-top: 0 !important; }
-#nx-ub-logout { display: none !important; }
-body { padding-top: 0 !important; margin-top: 0 !important; }
-header, .header, nav { padding-top: 6px !important; margin-top: 0 !important; }
-
-</style>
-<style id="nx-nav-clean">
-#navActions {
-  position: static !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  gap: 6px !important;
-  margin-left: auto !important;
-  padding: 0 !important;
-  width: auto !important;
-  order: -1 !important;
-}
-#navActions .btn {
-  padding: 6px 12px !important;
-  font-size: 12px !important;
-  border-radius: 10px !important;
-  white-space: nowrap !important;
-}
-header .nav-container, header > div:first-child, .header-inner {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
-.search-box, .search-wrap, .nav-search {
-  width: 100% !important;
-  flex: 1 1 100% !important;
-  order: 2 !important;
-  margin-top: 2px !important;
-}
-.logo, .brand {
-  order: -2 !important;
-}
-</style>
-<style id="nx-ui-polish">
-/* TR secicisi sayfanin en ustunde sabit kalmasin, kartlarin ustune binmesin */
-#langSwitch, .lang-switch, .lang-selector, [id*="lang"] {
-  position: static !important;
-  z-index: 10 !important;
-}
-/* Kalp ikonu (favori) her gorselde net gorunsun */
-.nx-fav-btn, button[data-fav-id], .fav-btn {
-  background: rgba(15, 10, 25, 0.72) !important;
-  backdrop-filter: blur(4px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.45) !important;
-}
-</style>
-<style id="nx-tr-static">
-header, .top-bar, .lang-bar, .lang-switch, #langSwitch, [id*="lang"], [class*="lang"] {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  transform: none !important;
-}
-</style>
-  <link rel="canonical" href="https://kblaltk012skl.github.io/nexorin/">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6993370123207764" crossorigin="anonymous"></script>
+    @media (max-width: 520px) {
+      .highlights-grid {
+        gap: 10px;
+      }
+      .highlight-item h3 {
+        font-size: 16px;
+      }
+      .highlight-item p {
+        font-size: 11.5px;
+      }
+      .btn-gold {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  
+  <div class="topbar">
+    Profesyonel zemin çözümleri · Adem Kaya İnşaat · Beton Silme &amp; Parlatma
+  </div>
 
   <header>
-    <div class="nav-inner">
-      <a href="#" class="brand">Nexorin</a>
-      <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="Ürün veya araç ara..." />
-      </div>
-      <div class="nav-actions" id="navActions">
-        <button class="btn btn-primary" onclick="openAuthModal('login')">Giriş Yap</button>
-        <button class="btn btn-outline" onclick="openAuthModal('signup')">Kayıt Ol</button>
-      </div>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="logo-diamond"><span>AK</span></div>
+        <div class="brand-text">
+          <div class="name">ADEM KAYA</div>
+          <div class="sub">İNŞAAT</div>
+        </div>
+      </a>
+      <a href="#iletisim" class="btn-gold">Teklif Alın</a>
     </div>
   </header>
 
-  
-<div class="tabs-container">
-  <button class="tab-btn active" onclick="switchTab('global')">
-    <span class="tab-icon">🌐</span>
-    <div class="tab-text"><strong>Global (USD)</strong><span>Dijital & AI Ürünler</span></div>
-  </button>
-  <button class="tab-btn" onclick="switchTab('turkiye')">
-    <span class="tab-icon">🛍️</span>
-    <div class="tab-text"><strong>Türkiye (TL)</strong><span>Giyim, Ayakkabı & Fırsatlar</span></div>
-  </button>
-</div>
-
-<div id="turkiye-vitrin" class="tr-grid">
-<div class="tr-filters">
-  <button type="button" class="tr-filter-btn active" onclick="filterTR('all', this)">Tümü</button>
-  <button type="button" class="tr-filter-btn" onclick="filterTR('elektronik', this)">Elektronik</button>
-  <button type="button" class="tr-filter-btn" onclick="filterTR('ayakkabi', this)">Ayakkabı</button>
-        <button type="button" class="tr-filter-btn" onclick="filterTR('giyim', this)">Giyim</button>
-        <button type="button" class="tr-filter-btn" onclick="filterTR('cocuk', this)">Çocuk</button>
-  </div>
-    
-<div class="tr-card" data-cat="giyim">
-  <img src="https://m.media-amazon.com/images/I/71TgLNCo06L._AC_AIweblab1392912,T4_FMavif_SF816,1758_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="Tommy Hilfiger Erkek Temel Pamuklu Yuvarlak Yaka Kazak">
-  <h3>Tommy Hilfiger Erkek Temel Pamuklu Yuvarlak Yaka Kazak</h3>
-  <div class="tr-action"><span class="tr-price">₺4.886,65</span><a href="https://www.amazon.com.tr/Tommy-Hilfiger-Mw0mw39999-Essential-Pamuk/dp/B0GF9WQVKH?pf_rd_r=AFMD43XGYJWDJC818YNR&pf_rd_p=6b26c065-d2ca-433e-852c-22777d1ba378&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=a77445c03e80136ee9c6862455b1f2b6&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-</div>
-
-<div class="tr-card" data-cat="ayakkabi">
-  <img src="https://m.media-amazon.com/images/I/61YVV3WiipL._AC_AIweblab1392912,T4_FMavif_SF1390,1390_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="Puma Court Classic Clean Sneaker">
-  <h3>Puma Court Classic Clean Sneaker</h3>
-  <div class="tr-action"><span class="tr-price">₺2.104,90</span><a href="https://www.amazon.com.tr/PUMA-Unisex-Court-Classic-ayakkab%C4%B1/dp/B0D2KGQZ9L?_encoding=UTF8&pd_rd_w=epezR&content-id=amzn1.sym.96616aba-a406-450c-be02-9c4998182e22&pf_rd_p=96616aba-a406-450c-be02-9c4998182e22&pf_rd_r=C0SYTUJFWRYHHEGVN1TS&pd_rd_wg=n2eYe&pd_rd_r=01045bbd-75e7-4df8-ae28-d9fa12c69a01&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=2760e7b24de27f82e9ae03d0a3ea2d21&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-</div>
-<div class="tr-card" data-cat="ayakkabi">
-  <img src="https://m.media-amazon.com/images/I/518NGgcvBlL._AC_AIweblab1392912,T4_FMavif_SF1390,1390_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="Hummel Joneq White/Black Erkek Spor Ayakkabı">
-  <h3>Hummel Joneq White/Black Erkek Spor Ayakkabı</h3>
-  <div class="tr-action"><span class="tr-price">₺1.086,96</span><a href="https://www.amazon.com.tr/Hummel-hummel-Joneq-Ayakkab%C4%B1/dp/B0F8T4TY8V?_encoding=UTF8&pd_rd_w=w4fZA&content-id=amzn1.sym.52903149-23af-4ecb-b0ec-170bcdbffc01&pf_rd_p=52903149-23af-4ecb-b0ec-170bcdbffc01&pf_rd_r=C0SYTUJFWRYHHEGVN1TS&pd_rd_wg=RYOBz&pd_rd_r=01045bbd-75e7-4df8-ae28-d9fa12c69a01&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=d2c71bb91a64e2fca5cb36286949cfdc&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-</div>
-<div class="tr-card" data-cat="giyim">
-  <img src="https://m.media-amazon.com/images/I/719zZ5Ck+RL._AC_AIweblab1392912,T4_FMavif_SF1358,1358_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="TIMSHEL Kapüşonlu Hoodie Sweatshirt Şardonlu">
-  <h3>TIMSHEL Kapüşonlu Hoodie Sweatshirt Şardonlu</h3>
-  <div class="tr-action"><span class="tr-price">₺769,00</span><a href="https://www.amazon.com.tr/TIMSHEL-Kap%C3%BC%C5%9Fonlu-%C5%9Eardonlu-Oversize-Sweatshirt/dp/B0HJDH3H37?pd_rd_w=kcdHj&content-id=amzn1.sym.6da51028-16cf-4670-8987-f2df0c72e97e%3Aamzn1.symc.30e3dbb4-8dd8-4bad-b7a1-a45bcdbc49b8&pf_rd_p=6da51028-16cf-4670-8987-f2df0c72e97e&pf_rd_r=VKH55DVNS6GVJT8THP23&pd_rd_wg=YzaTI&pd_rd_r=73fea2dd-c71a-4dfa-ab35-b71acbb92885&pd_rd_i=B0HJDH3H37&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=6f03bc358de29a773ddf5e5ca201c6c4&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-</div>
-
-<div class="tr-card" data-cat="ayakkabi">
-  <img src="https://m.media-amazon.com/images/I/61SwmebkLPL._AC_SL1500_.jpg" alt="adidas Erkek ULTRARUN 5 TR Ayakkabı - Düşük Taban (Futbol Dışı) CBLACK/CBLACK/CARBON, 42 2/3: Moda">
-  <h3>adidas Erkek Ultrarun 5 TR Ayakkabı</h3>
-  <div class="tr-action"><span class="tr-price">₺3.399,32</span><a href="https://www.amazon.com.tr/adidas-Erkek-ULTRARUN-TR-Ayakkab%C4%B1/dp/B0DGFHQWV4?_encoding=UTF8&content-id=amzn1.sym.130abb63-3e09-4a21-b481-a8a4aa65a8bc&dib=eyJ2IjoiMSJ9.XNRa7rgoeLjAuUg7p9z4PqteNXTWJQ5JVRlq4ke1aKv77gX3uIyo6YARpJLvI1oAnRJzZRohNEnJ-lPbG9ZT3DxjFPEgcoqs1V8IJM-dutyoGcoHakv2DIWUn3-RmqQTXEUdLkI5Oy7keNDE5y-SkFvTz2lPWoqkoBpVw-ZElc6Emhaph985TPiueLyWYLCyRgYvbA87nY3jWDNi7s1nC-s3KvCwI_tVTDbV3rkIrtqhZ924Nxk-HUTT7b3lLXvgqs25r5bnzJw7_BxeyUAAbnrnXObmmE3ztaQ-6hESAyo.ccQ1MrfMd0Z97KYBJI_hRO5ds0RptVOfZ9HaPm1M2e0&dib_tag=se&pd_rd_r=01045bbd-75e7-4df8-ae28-d9fa12c69a01&pd_rd_w=YZdDv&pd_rd_wg=n2eYe&qid=1798463925&s=apparel&sr=1-1&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=8a4b2538f739277e1513796b726fddab&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-</div>
-
-<div class="tr-card" data-cat="ayakkabi">
-  <img src="https://m.media-amazon.com/images/I/71iJwzj9OwL._AC_SL1500_.jpg" alt="Crocs Crocband Unisex Yetişkin Stucco/Melon Terlik 37-38 : CROCS: Amazon.com.tr: Moda">
-  <h3>Crocs Crocband Unisex Terlik</h3>
-  <div class="tr-action"><span class="tr-price">₺1.799,00</span><a href="https://www.amazon.com.tr/Crocs-Crocband-Comfortable-Clogs-Terlik/dp/B01J1LQ1EM?_encoding=UTF8&content-id=amzn1.sym.130abb63-3e09-4a21-b481-a8a4aa65a8bc&dib=eyJ2IjoiMSJ9.XNRa7rgoeLjAuUg7p9z4PqteNXTWJQ5JVRlq4ke1aKv77gX3uIyo6YARpJLvI1oAnRJzZRohNEnJ-lPbG9ZT3DxjFPEgcoqs1V8IJM-dutyoGcoHakv2DIWUn3-RmqQTXEUdLkI5Oy7keNDE5y-SkFvTz2lPWoqkoBpVw-ZElc6Emhaph985TPiueLyWYLCyRgYvbA87nY3jWDNi7s1nC-s3KvCwI_tVTDbV3rkIrtqhZ924Nxk-HUTT7b3lLXvgqs25r5bnzJw7_BxeyUAAbnrnXObmmE3ztaQ-6hESAyo.ccQ1MrfMd0Z97KYBJI_hRO5ds0RptVOfZ9HaPm1M2e0&dib_tag=se&pd_rd_r=01045bbd-75e7-4df8-ae28-d9fa12c69a01&pd_rd_w=YZdDv&pd_rd_wg=n2eYe&qid=1798463925&s=apparel&sr=1-8&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=9f298742128ed4b4e4c3bdde3c82d979&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-</div>
-<div class="tr-card" data-cat="cocuk">
-    <img src="https://m.media-amazon.com/images/I/61-LUzVtW8L._AC_AIweblab1392912,T4_FMavif_SF1318,1758_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="Kız Çocuk Peluş Unicorn %100 Pamuk Kalın Siyah Eşofman Takım">
-    <span class="tr-badge">AMAZON TR</span>
-    <div class="tr-info">
-      <h3>Kız Çocuk Peluş Unicorn %100 Pamuk Kalın Siyah Eşofman Takım</h3>
-      <div class="tr-action"><span class="tr-price">₺1.020,62</span><a href="https://www.amazon.com.tr/%C3%87ocuk-Pelu%C5%9F-Unicorn-100-Panuk-E%C5%9Fofman/dp/B0HCR9LFW4?tag=nexorin-21" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-    </div>
-  </div>
-  <div class="tr-card" data-cat="cocuk">
-    <img src="https://m.media-amazon.com/images/I/51n6tELfC2L._AC_AIweblab1392912,T4_FMavif_SF1172,1758_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="JABOR Kız Çocuk Nakışlı Bisiklet Yaka Comfort Mavi Eşofman Takımı">
-    <span class="tr-badge">AMAZON TR</span>
-    <div class="tr-info">
-      <h3>JABOR Kız Çocuk Nakışlı Bisiklet Yaka Comfort Mavi Eşofman Takımı</h3>
-      <div class="tr-action"><span class="tr-price">₺891,76</span><a href="https://www.amazon.com.tr/Nak%C4%B1%C5%9Fl%C4%B1-Bisiklet-Comfort-E%C5%9Fofman-Tak%C4%B1m%C4%B1/dp/B0HM3ZZBC6?tag=nexorin-21" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-    </div>
-  </div>
-  <div class="tr-card" data-cat="cocuk">
-    <img src="https://m.media-amazon.com/images/I/71D0zuxCmCL._AC_AIweblab1392912,T4_FMavif_SF1172,1758_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="DeFacto Erkek Çocuk Regular Fit Kapüşonlu Sweatshirt">
-    <span class="tr-badge">AMAZON TR</span>
-    <div class="tr-info">
-      <h3>DeFacto Erkek Çocuk Regular Fit Kapüşonlu Sweatshirt</h3>
-      <div class="tr-action"><span class="tr-price">₺300,56</span><a href="https://www.amazon.com.tr/DeFacto-Erkek-Regular-Kap%C3%BC%C5%9Fonlu-Sweatshirt/dp/B0CQJR2ZRC?tag=nexorin-21" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-    </div>
-  </div>
-  <div class="tr-card" data-cat="cocuk">
-    <img src="https://m.media-amazon.com/images/I/519MylZHEoL._AC_AIweblab1392912,T4_FMavif_SF1358,1358_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="Puma Essentials Raglan Crew Set Bebek Eşofman Takımı">
-    <span class="tr-badge">AMAZON TR</span>
-    <div class="tr-info">
-      <h3>Puma Essentials Raglan Crew Set Bebek Eşofman Takımı</h3>
-      <div class="tr-action"><span class="tr-price">₺2.249,10</span><a href="https://www.amazon.com.tr/PUMA-Raglan-Unisex-E%C5%9Fofman-Tak%C4%B1m%C4%B1/dp/B0G6C4478V?crid=JMKPS0JPTNCL&dib=eyJ2IjoiMSJ9.NUuRUlNofnbxu6b8VnDboKPxvzJRPqmBqIS76N7a6jdsuF36fpQpJ4xXGouIlAXSDqXScPAGbMvTG1mDDhnV8VaXsh7wldFhHn2J9OqV3PQln9eB_LhJVMsosF98vgmpjYEv17RWTlef16OA307dv-AJgsOaBsS7Zb2mFsKgVKd1W-NnCuKT9SybUxBSZPia0ol3ECJomU2l6Pj7FyUOW5E3kgDoOvOEzEjr9b2KMehiUIixzvL3mHolwGdUNChZOk4yAtESgM7KdU7l3jZqfeJDnhaiIQ3YLiKYhL-28HU.y6EFDZI1GJXBBmVMzTrV-7-DW5jzvxbZUyuMHGon-GM&dib_tag=se&keywords=%C3%A7ocuk%2Bgiyim&qid=1798370908&s=apparel&sprefix=%C3%87ocuk%2Bgi%2Cfashion%2C280&sr=1-1-spons&aref=KLubi350aL&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=acbb80fc62bb9d707afdbde056634ec3&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-    </div>
-  </div>
-  <div class="tr-card" data-cat="cocuk">
-    <img src="https://m.media-amazon.com/images/I/51vCiB-GhlL._AC_AIweblab1392912,T4_FMavif_SF1318,1758_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="Pembe Çiçekli Kız Çocuk Yeşil Eşofman Takım">
-    <span class="tr-badge">AMAZON TR</span>
-    <div class="tr-info">
-      <h3>Pembe Çiçekli Kız Çocuk Yeşil Eşofman Takım</h3>
-      <div class="tr-action"><span class="tr-price">₺989,99</span><a href="https://www.amazon.com.tr/Pembe-%C3%87i%C3%A7ekli-%C3%87ocuk-Ye%C5%9Fil-E%C5%9Fofman/dp/B0CJFL4GB6?crid=JMKPS0JPTNCL&dib=eyJ2IjoiMSJ9.NUuRUlNofnbxu6b8VnDboKPxvzJRPqmBqIS76N7a6jdsuF36fpQpJ4xXGouIlAXSDqXScPAGbMvTG1mDDhnV8VaXsh7wldFhHn2J9OqV3PQln9eB_LhJVMsosF98vgmpjYEv17RWTlef16OA307dv-AJgsOaBsS7Zb2mFsKgVKd1W-NnCuKT9SybUxBSZPia0ol3ECJomU2l6Pj7FyUOW5E3kgDoOvOEzEjr9b2KMehiUIixzvL3mHolwGdUNChZOk4yAtESgM7KdU7l3jZqfeJDnhaiIQ3YLiKYhL-28HU.y6EFDZI1GJXBBmVMzTrV-7-DW5jzvxbZUyuMHGon-GM&dib_tag=se&keywords=%C3%A7ocuk%2Bgiyim&qid=1798370908&s=apparel&sprefix=%C3%87ocuk%2Bgi%2Cfashion%2C280&sr=1-2-spons&aref=a3Eml0g0A7&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=29cb5e5552c077c1b3711ce36e3b9d8d&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-    </div>
-  </div>
-  <div class="tr-card" data-cat="cocuk">
-    <img src="https://m.media-amazon.com/images/I/71wKJjksNJL._AC_AIweblab1392912,T4_FMavif_SF1172,1758_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="DeFacto Regular Fit Kapüşonlu Sweatshirt Erkek Çocuk">
-    <span class="tr-badge">AMAZON TR</span>
-    <div class="tr-info">
-      <h3>DeFacto Regular Fit Kapüşonlu Sweatshirt Erkek Çocuk</h3>
-      <div class="tr-action"><span class="tr-price">₺699,99</span><a href="https://www.amazon.com.tr/DeFacto-Regular-Kap%C3%BC%C5%9Fonlu-Sweatshirt-H9682A826WN/dp/B0HDXQWJQ9?crid=JMKPS0JPTNCL&dib=eyJ2IjoiMSJ9.NUuRUlNofnbxu6b8VnDboKPxvzJRPqmBqIS76N7a6jdsuF36fpQpJ4xXGouIlAXSDqXScPAGbMvTG1mDDhnV8VaXsh7wldFhHn2J9OqV3PQln9eB_LhJVMsosF98vgmpjYEv17RWTlef16OA307dv-AJgsOaBsS7Zb2mFsKgVKd1W-NnCuKT9SybUxBSZPia0ol3ECJomU2l6Pj7FyUOW5E3kgDoOvOEzEjr9b2KMehiUIixzvL3mHolwGdUNChZOk4yAtESgM7KdU7l3jZqfeJDnhaiIQ3YLiKYhL-28HU.y6EFDZI1GJXBBmVMzTrV-7-DW5jzvxbZUyuMHGon-GM&dib_tag=se&keywords=%C3%A7ocuk%2Bgiyim&qid=1798370908&s=apparel&sprefix=%C3%87ocuk%2Bgi%2Cfashion%2C280&sr=1-3-spons&aref=6Zpr1CEaq5&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=f21125b827c9a0ed80f5c650077b4ee0&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-    </div>
-  </div>
-  <div class="tr-card" data-cat="ayakkabi">
-    <img src="https://m.media-amazon.com/images/I/718gdAvdoiL._AC_AIweblab1392912,T4_FMavif_SF1390,1390_PQ60_.jpg?aicid=detailPage-mediaBlock" alt="Erkek Sneaker">
-    <span class="tr-badge">AMAZON TR</span>
-    <div class="tr-info">
-      <h3>adidas GRAND COURT BASE 2.0 Erkek</h3>
-      <div class="tr-action"><span class="tr-price">₺1.841,31</span><a href="https://www.amazon.com.tr/gp/aw/d/B09VSZ8CTL?pd_rd_plhdr=t&hsa_cr_id=0&qid=1798271031&sr=1-1-91a58f63-6571-49dc-a6bb-66feda13fca2&i=aps&aref=r4rYxjTtss&_encoding=UTF8&pd_rd_w=VqJy4&content-id=amzn1.sym.9b6b62e5-b99f-4921-ac08-51cbacef2b5b%3Aamzn1.sym.9b6b62e5-b99f-4921-ac08-51cbacef2b5b&pf_rd_p=9b6b62e5-b99f-4921-ac08-51cbacef2b5b&pf_rd_r=AYFS13GJA6HFEFH4QA2Y&pd_rd_wg=W2Bx7&pd_rd_r=a8058f68-c1da-49c9-a796-e7f8adba7f20&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=6d01aefaff500a266a5564c6a3e55d67&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-    </div>
-  </div>
-  <div class="tr-card" data-cat="giyim">
-    <img src="https://m.media-amazon.com/images/I/51CYchrJYpL._AC_AIweblab1381794,T2_FMavif_SF699,1050_PQ64_.jpg?aicid=detailPage-mediaBlock" alt="Oversize Sweatshirt">
-    <span class="tr-badge">AMAZON TR</span>
-    <div class="tr-info">
-      <h3>BAXTER Erkek Dik Yakalı Fermuarlı Sweatshirt</h3>
-      <div class="tr-action"><span class="tr-price">₺575,46</span><a href="https://www.amazon.com.tr/gp/aw/d/B0FVMQMZRR?pd_rd_plhdr=t&hsa_cr_id=0&qid=1798272254&sr=1-1-941ebe59-d25b-49d0-b214-12cc5b66c90f&i=fashion&aref=qsxKEvVAOg&_encoding=UTF8&pd_rd_w=Tw61U&content-id=amzn1.sym.b8cba7eb-7c7b-4caa-8a61-8abb92e3f540%3Aamzn1.sym.b8cba7eb-7c7b-4caa-8a61-8abb92e3f540&pf_rd_p=b8cba7eb-7c7b-4caa-8a61-8abb92e3f540&pf_rd_r=MYZN0WJ22689M9WZS6QX&pd_rd_wg=lYIj9&pd_rd_r=ebe80c28-3670-4d4f-a500-7fcb56d6dd6e&th=1&psc=1&linkCode=ll2&tag=nexorin-21&linkId=003f76ba1368d585ee1c5ade7f0a59ea&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-    </div>
-      </div>
-<div class="tr-card" data-cat="elektronik">
-        <img src="https://m.media-amazon.com/images/I/51FoZ5tvQOL._AC_AIweblab1006854,T4_FMavif_SF1050,1050_PQ64_.jpg?aicid=detailPage-mediaBlock" alt="Soundcore R50i NC">
-        <span class="tr-badge">AMAZON TR</span>
-        <h3>Soundcore R50i NC Bluetooth Kulaklık</h3>
-        <div class="tr-action"><span class="tr-price">₺1.759,00</span><a href="https://www.amazon.com.tr/Soundcore-Bluetooth-Kulakl%C4%B1k-Engelleme-Ge%C3%A7irmez/dp/B0CRTYZG5C?dib=eyJ2IjoiMSJ9.SuXO7Czbv_IDO6veCJ_ggDHz7FSk1djXdyxytP2ER84qoJxqeqZ9mH31hHAjXaqi_zTaFJTXSpxesAUglFSPrqXFk0Gpy98KaomVAFuW06ty_KorRVh-SlkaQxy1jbHfGDN29Od5jeQraKFFVhV2-EU_czbEINP5Q6k1AO24C62HR-pe4ieqtdrlPNrNFaWuaVAEnhKCqzzB3CjdrMVhJ4COG24bvV3gqxQfvo_DEixwWk-6IPA6YV5caI6qxlG0ALLY5JdK_6poQRM-Bw4GSd6MPW_AE0lPxuuimYjNXYI.fshVJjfLotm1QOt3pzK93t2FSOZzzPnOFvKjHfMgUEA&dib_tag=se&keywords=%E2%80%8B%2Bbluetooth%2Bkulakl%C4%B1k&qid=1798272820&sr=8-5&th=1&linkCode=ll2&tag=nexorin-21&linkId=14f24624d204162a2d767402c98813a6&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-      </div>
-<div class="tr-card" data-cat="elektronik">
-        <img src="https://m.media-amazon.com/images/I/51VRW+4dYgL._AC_AIweblab1006854,T4_FMavif_SF1050,1050_PQ64_.jpg?aicid=detailPage-mediaBlock" alt="HUAWEI FreeBuds SE 2">
-        <span class="tr-badge">AMAZON TR</span>
-        <h3>HUAWEI FreeBuds SE 2 Bluetooth Kulaklık</h3>
-        <div class="tr-action"><span class="tr-price">₺1.399,00</span><a href="https://www.amazon.com.tr/HUAWEI-Ta%C5%9F%C4%B1nabilir-S%C4%B1%C3%A7ramas%C4%B1na-Dayan%C4%B1kl%C4%B1l%C4%B1k-Ba%C4%9Flant%C4%B1s%C4%B1/dp/B0CDMB5ZQW?dib=eyJ2IjoiMSJ9.SuXO7Czbv_IDO6veCJ_ggDHz7FSk1djXdyxytP2ER84qoJxqeqZ9mH31hHAjXaqi_zTaFJTXSpxesAUglFSPrqXFk0Gpy98KaomVAFuW06ty_KorRVh-SlkaQxy1jbHfGDN29Od5jeQraKFFVhV2-EU_czbEINP5Q6k1AO24C62HR-pe4ieqtdrlPNrNFaWuaVAEnhKCqzzB3CjdrMVhJ4COG24bvV3gqxQfvo_DEixwWk-6IPA6YV5caI6qxlG0ALLY5JdK_6poQRM-Bw4GSd6MPW_AE0lPxuuimYjNXYI.fshVJjfLotm1QOt3pzK93t2FSOZzzPnOFvKjHfMgUEA&dib_tag=se&keywords=%E2%80%8B%2Bbluetooth%2Bkulakl%C4%B1k&qid=1798272820&sr=8-6&th=1&linkCode=ll2&tag=nexorin-21&linkId=ece1507b4ae79a44b72e10b255d88f54&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-      </div>
-  </div>
-</div>
-
-<main>
+  <main>
+    <!-- Hero -->
     <section class="hero">
-      <h1>Nexorin <h1>Dijital Ürün & Fırsat Vitrini</h1> Seçilmiş Fırsatlar & Dijital Kaynaklar</h1>
-      
+      <div class="container">
+        <div class="eyebrow">SAĞLAM ZEMİNLER · GÜÇLÜ YAPILAR</div>
+        <h1>Betonun gücünü <span>parlaklıkla</span> buluşturuyoruz.</h1>
+        <p>
+          Adem Kaya İnşaat olarak endüstriyel alanlardan otoparklara, fabrika ve depolardan
+          ticari mekânlara kadar beton silme ve parlatma çözümleri sunuyoruz.
+        </p>
+        <div class="hero-actions">
+          <a href="#iletisim" class="btn-gold">Ücretsiz Keşif Talep Edin ↗</a>
+          <a href="#hizmetler" class="btn-outline">Hizmetlerimizi İnceleyin</a>
+        </div>
+      </div>
     </section>
 
-    <div class="filters" id="categoryFilters">
-      <button class="chip active" data-cat="Tümü">Tümü</button>
-      <button class="chip" data-cat="Satış Ortaklığı">Satış Ortaklığı</button>
-      <button class="chip" data-cat="Yapay Zeka & Araçlar">Yapay Zeka & Araçlar</button>
-      <button class="chip" data-cat="Ücretsiz Kaynaklar">Ücretsiz Kaynaklar</button>
+    <!-- Öne Çıkanlar -->
+    <div class="highlights">
+      <div class="container highlights-grid">
+        <div class="highlight-item">
+          <h3>Endüstriyel</h3>
+          <p>Yoğun kullanıma uygun zeminler</p>
+        </div>
+        <div class="highlight-item">
+          <h3>Profesyonel</h3>
+          <p>İşinize uygun uygulama yaklaşımı</p>
+        </div>
+        <div class="highlight-item">
+          <h3>Parlak</h3>
+          <p>Temiz ve modern yüzey görünümü</p>
+        </div>
+      </div>
     </div>
 
-    <div class="grid" id="productGrid">
-      <div class="state-box">Ürünler yükleniyor...</div>
-    </div>
+    <!-- Hizmetler -->
+    <section id="hizmetler">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">HİZMETLERİMİZ</div>
+          <h2>Her alana uygun zemin çözümleri</h2>
+          <p>
+            İhtiyacınıza göre planlanan uygulamalarla zeminlerinizi daha estetik,
+            kullanışlı ve bakımı kolay hâle getirmeyi hedefliyoruz.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">✦</div>
+            <h3>Beton Silme &amp; Parlatma</h3>
+            <p>Beton yüzeylerin kontrollü şekilde işlenmesi ve pürüzsüz, parlak bir görünüm kazanması için uygulamalar.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">▦</div>
+            <h3>Endüstriyel Zeminler</h3>
+            <p>Atölye ve üretim alanlarının günlük kullanım ihtiyaçlarına göre zemin hazırlığı ve yüzey iyileştirme.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">⌂</div>
+            <h3>Otopark Zeminleri</h3>
+            <p>Otoparklarda temiz, düzenli ve bakımı kolay yüzeyler için profesyonel zemin uygulamaları.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">▤</div>
+            <h3>Fabrika Zeminleri</h3>
+            <p>Geniş alanlarda iş akışını ve kullanım yoğunluğunu dikkate alan uygulama planlaması.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">▣</div>
+            <h3>Depo Zeminleri</h3>
+            <p>Depolama ve lojistik alanlarında işlevselliği destekleyen zemin yüzeyi çözümleri.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">◇</div>
+            <h3>Ticari Alanlar</h3>
+            <p>Mağaza, showroom ve diğer ticari mekânlarda modern ve dikkat çekici zemin görünümü.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hakkımızda / Kalite -->
+    <section>
+      <div class="container">
+        <div class="about-box">
+          <div class="eyebrow">ADEM KAYA İNŞAAT</div>
+          <h2>Detaylarda özen, zeminde kalite.</h2>
+          <p>
+            Her projenin ihtiyacı farklıdır. Bu nedenle uygulama öncesinde alanın kullanım amacını,
+            mevcut yüzey durumunu ve beklentilerinizi değerlendirerek uygun çözümü belirlemeyi önemsiyoruz.
+          </p>
+          <p>
+            Hedefimiz; işlevsellik, estetik ve uzun vadeli kullanım beklentilerini bir araya getiren sonuçlar sunmak.
+          </p>
+          <ul class="checklist">
+            <li><span class="check-badge">✓</span> Projenize özel ihtiyaç değerlendirmesi</li>
+            <li><span class="check-badge">✓</span> Uygun ekipman ve yöntem seçimi</li>
+            <li><span class="check-badge">✓</span> İş planına ve alanın kullanımına özen</li>
+            <li><span class="check-badge">✓</span> Uygulama boyunca açık iletişim</li>
+          </ul>
+          <a href="#iletisim" class="btn-gold">Projenizi Konuşalım</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Süreç -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">NASIL ÇALIŞIYORUZ?</div>
+          <h2>Basit ve şeffaf bir süreç</h2>
+          <p>İlk görüşmeden uygulama tamamlanana kadar ihtiyacınıza uygun bir yol haritası oluşturuyoruz.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>İhtiyacı Dinliyoruz</h3>
+            <p>Alan, kullanım yoğunluğu ve beklentileriniz hakkında bilgi alıyoruz.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Alanı Değerlendiriyoruz</h3>
+            <p>Uygun olduğunda yerinde keşif ile yüzey koşullarını inceliyoruz.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Plan ve Teklif</h3>
+            <p>İş kapsamını ve uygulama yaklaşımını netleştiriyoruz.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Uygulama</h3>
+            <p>Kararlaştırılan plana göre çalışmayı özenle yürütüyoruz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İletişim -->
+    <section id="iletisim">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">İLETİŞİM</div>
+          <h2>Projeniz için teklif alın</h2>
+          <p>WhatsApp veya telefon üzerinden doğrudan ulaşarak projeniz hakkında bilgi verebilirsiniz.</p>
+        </div>
+
+        <div class="contact-card">
+          <h3>Adem Kaya İnşaat</h3>
+          <div class="desc">Beton silme ve parlatma hizmetleri</div>
+
+          <div class="info-row">
+            <div class="info-label">HİZMET ALANLARI</div>
+            <div class="info-val">Endüstriyel zemin · Otopark · Fabrika · Depo · Ticari alan</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">TELEFON</div>
+            <div class="info-val">0532 289 25 27</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">E-POSTA</div>
+            <div class="info-val">info@ademkayainsaat.com</div>
+          </div>
+
+          <div class="contact-actions">
+            <!-- Numarayı 905322892527 formatında değiştir -->
+            <a href="https://wa.me/905322892527?text=Merhaba%2C%20beton%20silme%20ve%20parlatma%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn-gold">
+              WhatsApp ile Teklif Alın
+            </a>
+            <a href="tel:+905322892527" class="btn-outline">Hemen Ara</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  
-
-  <!-- Giriş / Kayıt Modal -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal('authModal')">×</button>
-      <div class="modal-head">
-        <h2 id="authTitle">Giriş Yap</h2>
-      </div>
-      <form class="modal-body" id="authForm">
-        <input type="email" id="authEmail" class="form-input" placeholder="E-posta adresiniz" required />
-        <input type="password" id="authPassword" class="form-input" placeholder="Şifreniz (en az 6 karakter)" required />
-        <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">Giriş Yap</button>
-        <button type="button" class="btn btn-outline btn-full" id="authSwitchBtn" onclick="toggleAuthMode()">Hesabın yok mu? Kayıt Ol</button>
-      </form>
+  <footer>
+    <div class="container">
+      © 2026 Adem Kaya İnşaat · Tüm hakları saklıdır.
     </div>
-  </div>
-
-  <!-- Admin Ürün Ekle / Düzenle Modal -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal('adminModal')">×</button>
-      <div class="modal-head">
-        <h2 id="adminModalTitle">Yeni Ürün Ekle</h2>
-      </div>
-      <form class="modal-body" id="productForm">
-        <input type="hidden" id="prodId" />
-        <input type="text" id="prodTitle" class="form-input" placeholder="Ürün / İçerik başlığı" required />
-        <select id="prodCategory" class="form-select">
-          <option value="Satış Ortaklığı">Satış Ortaklığı</option>
-          <option value="Yapay Zeka & Araçlar">Yapay Zeka & Araçlar</option>
-          <option value="Ücretsiz Kaynaklar">Ücretsiz Kaynaklar</option>
-          <optgroup label="Türkiye (TL) Reyonları">
-    <option value="tr_giyim">TR - Giyim</option>
-    <option value="tr_cocuk">TR - Çocuk</option>
-    <option value="tr_ayakkabi">TR - Ayakkabı</option>
-    <option value="tr_elektronik">TR - Elektronik</option>
-  </optgroup>
-</select>
-        <input type="text" id="prodPrice" class="form-input" placeholder="Fiyat (Örn: $28.83 veya Ücretsiz)" required />
-        <textarea id="prodDesc" class="form-textarea" placeholder="Kısa açıklama (isteğe bağlı)"></textarea>
-        <input type="url" id="prodImage" class="form-input" placeholder="Görsel linki (https://...)" />
-        <input type="url" id="prodLink" class="form-input" placeholder="Satış / Affiliate / Araç linki (https://...)" />
-        <button type="submit" class="btn btn-primary btn-full" id="prodSubmitBtn">Vitrine Ekle</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Ürün Detay Modal -->
-  <div class="modal-backdrop" id="detailModal">
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal('detailModal')">×</button>
-      <div class="modal-cover" id="detailCover">
-        <span class="badge" id="detailBadge">KATEGORİ</span>
-      </div>
-      <div class="modal-body">
-        <h2 id="detailTitle" style="font-size:1.3rem; line-height:1.3;"></h2>
-        <div class="price" id="detailPrice" style="font-size:1.2rem;"></div>
-        <p id="detailDesc" style="color:var(--muted); font-size:0.93rem;"></p>
-        <div class="admin-actions" id="detailActions"></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast-container"></div>
-
-  <script>
-    const SUPABASE_URL = 'https://ehsfymjggjljfjyooxqw.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_5IoCcN1RdeJ8I6mGQvvgyA_cih6-_x-';
-    const ADMIN_EMAIL  = 'kubilayaltikarde6@gmail.com';
-
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    let currentUser = null;
-    let authMode = 'login';
-    let allProducts = [];
-    let activeCategory = 'Tümü';
-
-    function getCoverStyle(product) {
-      if (product.image_url && product.image_url.trim() !== '') {
-        return `background-image: linear-gradient(to top, rgba(11,10,18,0.65), rgba(11,10,18,0.1)), url('${product.image_url}');`;
-      }
-      const map = {
-        'Satış Ortaklığı': 'background: linear-gradient(135deg, #f97316, #a855f7, #06b6d4);',
-        'Yapay Zeka & Araçlar': 'background: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);',
-        'Ücretsiz Kaynaklar': 'background: linear-gradient(135deg, #059669, #0891b2, #3b82f6);'
-      };
-      return map[product.category] || 'background: linear-gradient(135deg, #5b21b6, #2563eb);';
-    }
-
-    function showToast(msg, type = 'info') {
-      const box = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = `toast ${type}`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3500);
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    document.querySelectorAll('.modal-backdrop').forEach(bd => {
-      bd.addEventListener('click', (e) => {
-        if (e.target === bd) bd.classList.remove('open');
-      });
-    });
-
-    function isAdmin() {
-      return currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-    }
-
-    function renderNav() {
-      const nav = document.getElementById('navActions');
-      if (currentUser) {
-        nav.innerHTML = `
-          ${isAdmin() ? `<button class="btn btn-primary" onclick="openAddModal()">+ Yönetim</button>` : ''}
-          <button class="btn btn-outline" onclick="logout()">Çıkış Yap</button>
-        `;
-      } else {
-        nav.innerHTML = `
-          <button class="btn btn-primary" onclick="openAuthModal('login')">Giriş Yap</button>
-          <button class="btn btn-outline" onclick="openAuthModal('signup')">Kayıt Ol</button>
-        `;
-      }
-    }
-
-    function openAuthModal(mode) { /* nx-instant-toggle */
-      setTimeout(function(){
-        var perk = document.getElementById('nx-reg-perk');
-        var nameRow = document.getElementById('nx-name-row');
-        if (perk) perk.style.display = (mode === 'signup') ? 'block' : 'none';
-        if (nameRow) nameRow.style.display = (mode === 'signup') ? 'flex' : 'none';
-      }, 0);
-      authMode = mode;
-      document.getElementById('authTitle').textContent = mode === 'login' ? 'Giriş Yap' : 'Kayıt Ol';
-      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Giriş Yap' : 'Kayıt Ol';
-      document.getElementById('authSwitchBtn').textContent = mode === 'login' ? 'Hesabın yok mu? Kayıt Ol' : 'Zaten hesabın var mı? Giriş Yap';
-      openModal('authModal');
-    }
-    function toggleAuthMode() { openAuthModal(authMode === 'login' ? 'signup' : 'login'); }
-
-    document.getElementById('authForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('authEmail').value.trim();
-      const password = document.getElementById('authPassword').value;
-      const btn = document.getElementById('authSubmitBtn');
-      btn.disabled = true;
-
-      try {
-        if (authMode === 'login') {
-          const { error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          showToast('Giriş başarılı!', 'success');
-          closeModal('authModal');
-        } else {
-          const { error } = await sb.auth.signUp({ email, password });
-          if (error) throw error;
-          showToast('Kayıt oluşturuldu! E-postanı doğrulayıp giriş yapabilirsin.', 'success');
-          closeModal('authModal');
-        }
-      } catch (err) {
-        showToast(err.message || 'Bir hata oluştu.', 'error');
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    async function logout() {
-      await sb.auth.signOut();
-      showToast('Çıkış yapıldı.', 'info');
-    }
-
-    async function loadProducts() {
-      const grid = document.getElementById('productGrid');
-      try {
-        const { data, error } = await sb
-          .from('products')
-          .select('*')
-          .order('created_at', { ascending: false });
-
-        if (error) throw error;
-        allProducts = data || [];
-        renderProducts();
-      } catch (err) {
-        grid.innerHTML = `<div class="state-box">Ürünler yüklenirken hata oluştu: ${err.message}</div>`;
-      }
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById('productGrid');
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-
-      const filtered = allProducts.filter(p => {
-        const matchCat = activeCategory === 'Tümü' || p.category === activeCategory;
-        const matchQ = !query ||
-          (p.title || '').toLowerCase().includes(query) ||
-          (p.description || '').toLowerCase().includes(query) ||
-          (p.category || '').toLowerCase().includes(query);
-        return matchCat && matchQ;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="state-box">${allProducts.length === 0 ? 'Henüz vitrinde ürün yok. Yönetici girişi yapıp ilk ürünü ekleyebilirsin!' : 'Aramanıza uygun ürün bulunamadı.'}</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => `
-        <article class="card" onclick="openDetail('${p.id}')">
-          <div class="card-cover" style="${getCoverStyle(p)}">
-            <span class="badge">${p.category === 'Satış Ortaklığı' ? 'AFFİLİATE' : escapeHtml(p.category)}</span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">${escapeHtml(p.title)}</h3>
-            <p class="card-desc">${escapeHtml(p.description || '')}</p>
-            <div class="card-footer">
-              <span class="price">${escapeHtml(p.price)}</span>
-              <span class="card-cta">İncele →</span>
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function openDetail(id) {
-      const p = allProducts.find(x => x.id === id);
-      if (!p) return;
-
-      document.getElementById('detailCover').setAttribute('style', getCoverStyle(p));
-      document.getElementById('detailBadge').textContent = p.category === 'Satış Ortaklığı' ? 'AFFİLİATE' : p.category;
-      document.getElementById('detailTitle').textContent = p.title;
-      document.getElementById('detailPrice').textContent = p.price;
-      document.getElementById('detailDesc').textContent = p.description || 'Bu ürün için henüz açıklama eklenmemiş.';
-
-      const actions = document.getElementById('detailActions');
-      let html = '';
-      if (p.link) {
-        html += `<a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">Ürüne / Fırsata Git</a>`;
-        html += `<button class="btn btn-outline btn-full" onclick="copyLink('${escapeHtml(p.link)}')">Linki Kopyala</button>`;
-      }
-      if (isAdmin()) {
-        html += `<button class="btn btn-outline btn-full" onclick="openEditModal('${p.id}')">Düzenle</button>`;
-        html += `<button class="btn btn-danger btn-full" onclick="deleteProduct('${p.id}')">Vitrinden Sil</button>`;
-      }
-      actions.innerHTML = html;
-      openModal('detailModal');
-    }
-
-    function copyLink(link) {
-      navigator.clipboard.writeText(link).then(() => {
-        showToast('Link panoya kopyalandı!', 'success');
-      }).catch(() => {
-        showToast('Link kopyalanamadı.', 'error');
-      });
-    }
-
-    function openAddModal() {
-      document.getElementById('adminModalTitle').textContent = 'Yeni Ürün Ekle';
-      document.getElementById('prodSubmitBtn').textContent = 'Vitrine Ekle';
-      document.getElementById('productForm').reset();
-      document.getElementById('prodId').value = '';
-      openModal('adminModal');
-    }
-
-    function openEditModal(id) {
-      const p = allProducts.find(x => x.id === id);
-      if (!p) return;
-      closeModal('detailModal');
-      document.getElementById('adminModalTitle').textContent = 'Ürünü Düzenle';
-      document.getElementById('prodSubmitBtn').textContent = 'Değişiklikleri Kaydet';
-      document.getElementById('prodId').value = p.id;
-      document.getElementById('prodTitle').value = p.title || '';
-      document.getElementById('prodCategory').value = p.category || 'Satış Ortaklığı';
-      document.getElementById('prodPrice').value = p.price || '';
-      document.getElementById('prodDesc').value = p.description || '';
-      document.getElementById('prodImage').value = p.image_url || '';
-      document.getElementById('prodLink').value = p.link || '';
-      openModal('adminModal');
-    }
-
-    document.getElementById('productForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isAdmin()) return showToast('Yetkiniz yok.', 'error');
-
-      const id = document.getElementById('prodId').value;
-      const payload = {
-        title: document.getElementById('prodTitle').value.trim(),
-        category: document.getElementById('prodCategory').value,
-        price: document.getElementById('prodPrice').value.trim(),
-        description: document.getElementById('prodDesc').value.trim(),
-        image_url: document.getElementById('prodImage').value.trim() || null,
-        link: document.getElementById('prodLink').value.trim() || null
-      };
-
-      try {
-        if (id) {
-          const { error } = await sb.from('products').update(payload).eq('id', id);
-          if (error) throw error;
-          showToast('Ürün güncellendi!', 'success');
-        } else {
-          const { error } = await sb.from('products').insert([payload]);
-          if (error) throw error;
-          showToast('Ürün vitrine eklendi!', 'success');
-        }
-        closeModal('adminModal');
-        await loadProducts();
-      } catch (err) {
-        showToast(err.message || 'İşlem başarısız.', 'error');
-      }
-    });
-
-    async function deleteProduct(id) {
-      if (!isAdmin()) return;
-      if (!confirm('Bu ürünü vitrinden silmek istediğine emin misin?')) return;
-      try {
-        const { error } = await sb.from('products').delete().eq('id', id);
-        if (error) throw error;
-        showToast('Ürün silindi.', 'info');
-        closeModal('detailModal');
-        await loadProducts();
-      } catch (err) {
-        showToast(err.message || 'Silme başarısız.', 'error');
-      }
-    }
-
-    document.getElementById('searchInput').addEventListener('input', renderProducts);
-    document.querySelectorAll('.chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        activeCategory = chip.dataset.cat;
-        renderProducts();
-      });
-    });
-
-    sb.auth.onAuthStateChange((_event, session) => {
-      currentUser = session ? session.user : null;
-      renderNav();
-      renderProducts();
-    });
-
-    (async () => {
-      const { data } = await sb.auth.getSession();
-      currentUser = data.session ? data.session.user : null;
-      renderNav();
-      await loadProducts();
-    })();
-  </script>
-
-<footer style="max-width:1100px;margin:48px auto 24px;padding:24px 16px;border-top:1px solid rgba(255,255,255,0.08);text-align:center;color:#9ca3af;font-size:13px;line-height:1.6;">
-  <p style="margin:0 0 8px;color:#e5e7eb;font-weight:600;">Nexorin — Dijital Ürün, Yapay Zeka Araçları & Fırsat Vitrini</p>
-  <p style="margin:0 0 12px;">Bu platformdaki bazı bağlantılar satış ortaklığı (affiliate) içerir. Bağlantılar üzerinden yapılan alışverişlerde size ek bir maliyet yansımadan komisyon kazanabiliriz.</p>
-  <button onclick="shareNexorin()" style="background:rgba(255,255,255,0.06);color:#f3f4f6;border:1px solid rgba(255,255,255,0.12);padding:8px 16px;border-radius:999px;font-size:13px;cursor:pointer;">🔗 Vitrini Arkadaşınla Paylaş</button>
-  <p style="margin:36px 0 0;font-size:12px;color:#6b7280;">© 2026 Nexorin — Tüm hakları saklıdır.</p>
-  
-</footer>
-<script>
-function shareNexorin() {
-  const url = window.location.href.split("?")[0];
-  if (navigator.share) {
-    navigator.share({ title: "Nexorin", text: "Seçilmiş dijital ürünler ve yapay zeka araçları vitrini:", url: url });
-  } else {
-    navigator.clipboard.writeText(url);
-    if (typeof showToast === "function") showToast("Vitrin bağlantısı panoya kopyalandı!", "success");
-    else alert("Bağlantı kopyalandı: " + url);
-  }
-}
-</script>
-
-<script>
-function switchTab(target) {
-  const btns = document.querySelectorAll(".tab-btn");
-  btns.forEach(b => b.classList.remove("active"));
-  const trGrid = document.getElementById("turkiye-vitrin");
-  const mainEl = document.querySelector("main") || document.querySelector(".grid") || document.querySelector(".products");
-  if (target === "global") {
-    btns[0].classList.add("active");
-    if (trGrid) trGrid.style.display = "none";
-    if (mainEl) mainEl.style.display = "";
-  } else {
-    btns[1].classList.add("active");
-    if (trGrid) trGrid.style.display = "grid";
-    if (mainEl) mainEl.style.display = "none";
-  }
-}
-</script>
-
-
-
-
-
-<script>
-(function() {
-  let activeTRCat = 'all';
-
-  // Arama çubuğunu bul
-  const searchInput = document.querySelector('input[type="search"], input[type="text"], input[placeholder*="ara" i], input[placeholder*="Ara" i]');
-  const trGrid = document.getElementById('turkiye-vitrin');
-
-  function normTR(text) {
-    return (text || '').toLocaleLowerCase('tr-TR').trim();
-  }
-
-  function isTRActive() {
-    if (!trGrid) return false;
-    return window.getComputedStyle(trGrid).display !== 'none';
-  }
-
-  function applyTRFilter() {
-    const q = normTR(searchInput ? searchInput.value : '');
-    document.querySelectorAll('.tr-card').forEach(card => {
-      const cat = card.getAttribute('data-cat') || 'all';
-      const matchesCat = (activeTRCat === 'all' || cat === activeTRCat);
-      const catNorm = normTR(card.getAttribute('data-cat') || '').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
-      const qClean = q.replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
-      const textClean = normTR(card.textContent).replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
-      const matchesSearch = !qClean || textClean.includes(qClean) || catNorm.includes(qClean);
-      card.style.display = (matchesCat && matchesSearch) ? 'flex' : 'none';
-    });
-  }
-
-  function applyGlobalFilter() {
-    const q = normTR(searchInput ? searchInput.value : '');
-    // Türkiye dışındaki olası ürün kartları
-    document.querySelectorAll('.card, .product-card, .item-card').forEach(card => {
-      if (trGrid && trGrid.contains(card)) return;
-      const matchesSearch = !q || normTR(card.textContent).includes(q);
-      card.style.display = matchesSearch ? '' : 'none';
-    });
-  }
-
-  // Kategori butonları için global fonksiyon
-  window.filterTR = function(cat, btn) {
-    activeTRCat = cat || 'all';
-    document.querySelectorAll('.tr-filter-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-    applyTRFilter();
-  };
-
-  if (searchInput) {
-    searchInput.addEventListener('input', function() {
-      if (isTRActive()) {
-        applyTRFilter();
-      } else {
-        applyGlobalFilter();
-      }
-    });
-  }
-
-  // Sekme değiştiğinde arama çubuğunu aktif sekmeye göre yeniden uygula
-  document.addEventListener('click', function() {
-    setTimeout(function() {
-      if (!searchInput) return;
-      if (isTRActive()) {
-        applyTRFilter();
-      } else if (searchInput.value.trim() !== '') {
-        applyGlobalFilter();
-      }
-    }, 60);
-  });
-})();
-</script>
-
-
-
-
-
-<!-- Nexorin TR/EN/RU Dil Secici -->
-<style>
-#nx-lang-wrap {
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  z-index: 9999;
-  font-family: inherit;
-}
-#nx-lang-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: rgba(18, 12, 34, 0.65);
-  color: #fff;
-  border: 1px solid rgba(168, 85, 247, 0.5);
-  border-radius: 999px;
-  padding: 4px 9px;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
-  transition: all 0.2s ease;
-}
-#nx-lang-btn .nx-arrow {
-  font-size: 9px;
-  opacity: 0.85;
-  transition: transform 0.2s ease;
-}
-#nx-lang-wrap.open #nx-lang-btn .nx-arrow {
-  transform: rotate(180deg);
-}
-#nx-lang-menu {
-  position: absolute;
-  top: calc(100% + 5px);
-  left: 0;
-  min-width: 72px;
-  background: rgba(18, 12, 34, 0.78);
-  border: 1px solid rgba(168, 85, 247, 0.45);
-  border-radius: 12px;
-  padding: 4px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  transform: translateY(-6px) scale(0.95);
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-#nx-lang-wrap.open #nx-lang-menu {
-  opacity: 1;
-  transform: translate(-50%,-50%) scale(1);
-  pointer-events: auto;
-}
-.nx-lang-opt {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  background: transparent;
-  border: none;
-  color: #f3f0ff;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 6px 8px;
-  border-radius: 8px;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.15s ease;
-}
-.nx-lang-opt:hover,
-.nx-lang-opt.active {
-  background: rgba(168, 85, 247, 0.35);
-}
-</style>
-<div id="nx-lang-wrap">
-  <button id="nx-lang-btn" type="button" aria-label="Language">
-    <span id="nx-lang-current">🇹🇷 TR</span>
-    <span class="nx-arrow">▾</span>
-  </button>
-  <div id="nx-lang-menu">
-    <button class="nx-lang-opt" type="button" data-lang="tr">🇹🇷 TR</button>
-    <button class="nx-lang-opt" type="button" data-lang="en">🇬🇧 EN</button>
-    <button class="nx-lang-opt" type="button" data-lang="ru">🇷🇺 RU</button>
-  </div>
-</div>
-<script>
-(function() {
-  const labels = { tr: "🇹🇷 TR", en: "🇬🇧 EN", ru: "🇷🇺 RU" };
-  const dict = {
-    en: {
-      "Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!": "New digital products, AI tools and free resources are live!",
-      "Giriş Yap": "Log In",
-      "Kayıt Ol": "Sign Up",
-      "Ürün veya araç ara...": "Search products or tools...",
-      "Global (USD)": "Global (USD)",
-      "Dijital & AI Ürünler": "Digital & AI Products",
-      "Türkiye (TL)": "Turkey (TRY)",
-      "Giyim, Ayakkabı & Fırsatlar": "Clothing, Shoes & Deals",
-      "Nexorin": "Nexorin: Digital Products",
-      "Dijital Ürün & Fırsat Vitrini": "Digital Products & Deal Showcase",
-      "Seçilmiş Fırsatlar & Dijital Kaynaklar": "Curated Deals & Digital Resources",
-      "Fırsat Vitrini": "Deal Showcase",
-      "Satış Ortaklığı": "Affiliate",
-      "Yapay Zeka & Araçlar": "AI & Tools",
-      "Ücretsiz Kaynaklar": "Free Resources",
-      "Tümü": "All",
-      "Elektronik": "Electronics",
-      "Ayakkabı": "Shoes",
-      "Giyim": "Clothing",
-      "Fırsatı Gör →": "View Deal →",
-      "Fırsatı Gör": "View Deal",
-      "İncele →": "View →",
-      "Ücretsiz": "Free",
-      "Nexorin — Dijital Ürün, Yapay Zeka Araçları & Fırsat Vitrini": "Nexorin — Digital Products, AI Tools & Deal Showcase",
-      "Bu platformdaki bazı bağlantılar satış ortaklığı (affiliate) içerir. Bağlantılar üzerinden yapılan alışverişlerde size ek bir maliyet yansımadan komisyon kazanabiliriz.": "Some links on this platform are affiliate links. We may earn a commission on purchases made through them at no extra cost to you.",
-      "Vitrini Arkadaşınla Paylaş": "Share Showcase with a Friend",
-      "© 2026 Nexorin — Tüm hakları saklıdır.": "© 2026 Nexorin — All rights reserved."
-    },
-    ru: {
-      "Yeni dijital ürünler, yapay zeka araçları ve ücretsiz kaynaklar yayında!": "Новые цифровые продукты, ИИ-инструменты и бесплатные ресурсы уже доступны!",
-      "Giriş Yap": "Войти",
-      "Kayıt Ol": "Регистрация",
-      "Ürün veya araç ara...": "Поиск товаров или инструментов...",
-      "Global (USD)": "Global (USD)",
-      "Dijital & AI Ürünler": "Цифровые и ИИ продукты",
-      "Türkiye (TL)": "Турция (TRY)",
-      "Giyim, Ayakkabı & Fırsatlar": "Одежда, обувь и скидки",
-      "Nexorin": "Nexorin: Цифровые продукты",
-      "Dijital Ürün & Fırsat Vitrini": "Цифровые продукты и витрина скидок",
-      "Seçilmiş Fırsatlar & Dijital Kaynaklar": "Лучшие скидки и цифровые ресурсы",
-      "Fırsat Vitrini": "Витрина скидок",
-      "Satış Ortaklığı": "Партнёрка",
-      "Yapay Zeka & Araçlar": "ИИ и инструменты",
-      "Ücretsiz Kaynaklar": "Бесплатные ресурсы",
-      "Tümü": "Все",
-      "Elektronik": "Электроника",
-      "Ayakkabı": "Обувь",
-      "Giyim": "Одежда",
-      "Fırsatı Gör →": "Смотреть →",
-      "Fırsatı Gör": "Смотреть",
-      "İncele →": "Подробнее →",
-      "Ücretsiz": "Бесплатно",
-      "Nexorin — Dijital Ürün, Yapay Zeka Araçları & Fırsat Vitrini": "Nexorin — Цифровые продукты, ИИ-инструменты и витрина скидок",
-      "Bu platformdaki bazı bağlantılar satış ortaklığı (affiliate) içerir. Bağlantılar üzerinden yapılan alışverişlerde size ek bir maliyet yansımadan komisyon kazanabiliriz.": "Некоторые ссылки на этой платформе являются партнёрскими. Мы можем получать комиссию с покупок без дополнительных затрат для вас.",
-      "Vitrini Arkadaşınla Paylaş": "Поделиться витриной с другом",
-      "© 2026 Nexorin — Tüm hakları saklıdır.": "© 2026 Nexorin — Все права защищены."
-    }
-  };
-
-  const originalTexts = [];
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-  let node;
-  while ((node = walker.nextNode())) {
-    const t = node.nodeValue.trim();
-    if (t && (dict.en[t] || dict.ru[t])) {
-      originalTexts.push({ node, tr: t });
-    }
-  }
-  const originalPlaceholders = [];
-  document.querySelectorAll("input[placeholder]").forEach(inp => {
-    const p = inp.getAttribute("placeholder").trim();
-    if (dict.en[p] || dict.ru[p]) {
-      originalPlaceholders.push({ el: inp, tr: p });
-    }
-  });
-
-  const wrap = document.getElementById("nx-lang-wrap");
-  const btn = document.getElementById("nx-lang-btn");
-  const current = document.getElementById("nx-lang-current");
-  const opts = document.querySelectorAll(".nx-lang-opt");
-
-  function applyLang(lang) {
-    originalTexts.forEach(item => {
-      const target = lang === "tr" ? item.tr : (dict[lang] && dict[lang][item.tr] ? dict[lang][item.tr] : item.tr);
-      item.node.nodeValue = item.node.nodeValue.replace(item.node.nodeValue.trim(), target);
-    });
-    originalPlaceholders.forEach(item => {
-      item.el.setAttribute("placeholder", lang === "tr" ? item.tr : (dict[lang][item.tr] || item.tr));
-    });
-    current.textContent = labels[lang] || labels.tr;
-    opts.forEach(o => o.classList.toggle("active", o.dataset.lang === lang));
-    localStorage.setItem("nx_lang", lang);
-    document.documentElement.lang = lang;
-  }
-
-  btn.addEventListener("click", function(e) {
-    e.stopPropagation();
-    wrap.classList.toggle("open");
-  });
-  opts.forEach(opt => {
-    opt.addEventListener("click", function() {
-      applyLang(this.dataset.lang);
-      wrap.classList.remove("open");
-    });
-  });
-  document.addEventListener("click", function(e) {
-    if (!wrap.contains(e.target)) wrap.classList.remove("open");
-  });
-
-  const saved = localStorage.getItem("nx_lang") || "tr";
-  applyLang(saved);
-})();
-</script>
-
-
-
-<!-- Nexorin PS5 -->
-<script>
-window.addEventListener("load",function(){
-  if(document.querySelector('[data-nx-ps5]'))return;
-  var el=null,all=document.querySelectorAll("div,article,a");
-  for(var i=0;i<all.length;i++){
-    var t=all[i].textContent||"";
-    if(t.indexOf("Soundcore")>-1 && t.indexOf("₺")>-1 && all[i].querySelector("img") && all[i].parentElement){
-      el=all[i];
-    }
-  }
-  if(!el)return;
-  var k=el.cloneNode(true);
-  k.setAttribute("data-nx-ps5","1");
-  var im=k.querySelector("img");
-  if(im){im.src="https://m.media-amazon.com/images/I/513MZ8n5Y7L._AC_SL1139_.jpg";im.alt="PS5 Slim Digital";}
-  var u="https://www.amazon.com.tr/dp/B0FX5C8YHK?tag=nexorin-21";
-  var a=k.querySelector("a[href]");
-  if(a)a.href=u;
-  if(k.tagName==="A")k.href=u;
-  var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-  while(n=w.nextNode()){
-    var v=n.nodeValue.trim();
-    if(v.indexOf("Soundcore")>-1)n.nodeValue="Sony PlayStation 5 Slim Digital (825 GB)";
-    else if(v.indexOf("₺")>-1)n.nodeValue="₺49.979,00";
-  }
-  el.parentElement.appendChild(k);
-});
-</script>
-
-<!-- Nexorin Dyson -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-dyson]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("Soundcore")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-dyson","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/61d5vxLCPrL._AC_SL1500_.jpg";m.alt="Dyson Airwrap";}
-var u="https://www.amazon.com.tr/dp/B0H4ZR84MD?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.nodeValue="Dyson Airwrap i.d. Saç Şekillendirme Seti";else if(v.indexOf("₺")>-1)n.nodeValue="₺23.799,00";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin Moodix -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-moodix]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("Soundcore")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-moodix","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/71DO4W8lp3L._AC_SL1500_.jpg";m.alt="Moodix KO23NB1701 ANC Kulaklık";}
-var u="https://www.amazon.com.tr/dp/B0CW1ZD855?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.nodeValue="Moodix KO23NB1701 ANC Bluetooth Kulaküstü Kulaklık";else if(v.indexOf("₺")>-1)n.nodeValue="₺1.333,90";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin Puma -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-puma]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("adidas")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-puma","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/61hNTjpza-L._AC_AIweblab1392912,T4_FMavif_SF1390,1390_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="PUMA Rebound V6";}
-var u="https://www.amazon.com.tr/dp/B0BLCLVRF5?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.nodeValue="PUMA Rebound V6 Unisex Spor Ayakkabı";else if(v.indexOf("₺")>-1)n.nodeValue="₺1.760,00";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin Hummel -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-hummel]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("adidas")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-hummel","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/518NGgcvBlL._AC_AIweblab1392912,T4_FMavif_SF1390,1390_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="Hummel Hml Joneq";}
-var u="https://www.amazon.com.tr/dp/B0F8T4TY8V?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.nodeValue="Hummel Hml Joneq Erkek Spor Ayakkabı";else if(v.indexOf("₺")>-1)n.nodeValue="₺1.086,96";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin Uyguntarz -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-uygun]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("BAXTER")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-uygun","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/71iil6mNXnL._AC_AIweblab1392912,T4_FMavif_SF1172,1758_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="Uyguntarz Oversize Eşofman Takımı";}
-var u="https://www.amazon.com.tr/dp/B0HMPC2JFJ?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("BAXTER")>-1)n.nodeValue="Uyguntarz Oversize Fermuarlı Kapüşonlu Takım";else if(v.indexOf("₺")>-1)n.nodeValue="₺409,90";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin Tokyo -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-tokyo]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("BAXTER")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-tokyo","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/614ounfA-mL._AC_AIweblab1392912,T4_FMavif_SF1172,1758_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="Tokyo Baskılı Oversize Sweatshirt";}
-var u="https://www.amazon.com.tr/dp/B0HMPBDXVX?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("BAXTER")>-1)n.nodeValue="Uyguntarz Tokyo Baskılı Oversize Sweatshirt";else if(v.indexOf("₺")>-1)n.nodeValue="₺399,90";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin Ikigoz -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-ikigoz]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("BAXTER")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-ikigoz","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/6124vLEGAhL._AC_AIweblab1392912,T4_FMavif_SF1172,1758_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="İkigöz Baskılı Oversize Sweatshirt";}
-var u="https://www.amazon.com.tr/dp/B0HMFLL2V8?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("BAXTER")>-1)n.nodeValue="Uyguntarz İkigöz Baskılı Oversize Sweatshirt";else if(v.indexOf("₺")>-1)n.nodeValue="₺399,90";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin Centlee -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-centlee]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("BAXTER")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-centlee","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/71IVbPjaCvL._AC_AIweblab1392912,T4_FMavif_SF1242,1758_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="Centlee America Oversize Sweatshirt";}
-var u="https://www.amazon.com.tr/dp/B0G4BC3HRL?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("BAXTER")>-1)n.nodeValue="Centlee America Oversize Kapüşonlu Sweatshirt";else if(v.indexOf("₺")>-1)n.nodeValue="₺1.400,00";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin MaviCeket -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-maviceket]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("BAXTER")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-maviceket","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/61GE57Se9OL._AC_AIweblab1392912,T4_FMavif_SF1240,1758_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="Mavi Kapüşonlu Kahverengi Ceket";}
-var u="https://www.amazon.com.tr/dp/B0HN5B5R7M?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("BAXTER")>-1)n.nodeValue="Mavi Kapüşonlu Kahverengi Oversize Ceket";else if(v.indexOf("₺")>-1)n.nodeValue="₺2.499,99";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin Cervus -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-cervus]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("BAXTER")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-cervus","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/41yQR1D0IfL._AC_AIweblab1392912,T4_FMavif_SF1358,1358_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="Cervus Elora Kadın Eşofman Takımı";}
-var u="https://www.amazon.com.tr/dp/B0G651BJLN?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("BAXTER")>-1)n.nodeValue="Cervus Elora Kadın Oversize Eşofman Takımı";else if(v.indexOf("₺")>-1)n.nodeValue="₺2.399,00";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin AdidasAdv -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-adidasadv]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("adidas")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-adidasadv","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/41HtpDH+t1L._AC_AIweblab1392912,T4_FMavif_SF962,1390_PQ60_.jpg?aicid=detailPage-mediaBlock";m.alt="adidas Advantage Base 2.0";}
-var u="https://www.amazon.com.tr/dp/B0CKXXT67Z?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("adidas")>-1)n.nodeValue="adidas Advantage Base 2.0 Kadın Spor Ayakkabı";else if(v.indexOf("₺")>-1)n.nodeValue="₺2.449,30";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin AsusPelta -->
-<script>
-window.addEventListener("load",function(){
-if(document.querySelector("[data-nx-asus]"))return;
-var e=null,l=document.querySelectorAll("div,article,a");
-for(var i=0;i<l.length;i++){var t=l[i].textContent||"";if(t.indexOf("Soundcore")>-1&&t.indexOf("₺")>-1&&l[i].querySelector("img")&&l[i].parentElement)e=l[i];}
-if(!e)return;var k=e.cloneNode(true);k.setAttribute("data-nx-asus","1");
-var m=k.querySelector("img");if(m){m.src="https://m.media-amazon.com/images/I/71DlIXoY+oL._AC_SL1500_.jpg";m.alt="ASUS ROG Pelta Kablosuz Gaming Kulaklık";}
-var u="https://www.amazon.com.tr/dp/B0DHY29PSM?tag=nexorin-21";
-var a=k.querySelector("a[href]");if(a)a.href=u;if(k.tagName==="A")k.href=u;
-var w=document.createTreeWalker(k,NodeFilter.SHOW_TEXT,null,false),n;
-while(n=w.nextNode()){var v=n.nodeValue.trim();if(v.indexOf("Soundcore")>-1)n.nodeValue="ASUS ROG Pelta Kablosuz Gaming Kulaklık";else if(v.indexOf("₺")>-1)n.nodeValue="₺6.599,00";}
-e.parentElement.appendChild(k);
-});
-</script>
-<!-- Nexorin AramaAnim -->
-<style>
-@keyframes nxSlide{0%{opacity:0;transform:translate(-50%,calc(-50% + 8px))}18%{opacity:1;transform:translate(-50%,-50%)}82%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,calc(-50% - 8px))}}
-.nx-ph{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:rgba(255,255,255,0.45);font-size:14px;animation:nxSlide 2.6s ease-in-out infinite;white-space:nowrap}
-</style>
-<script>
-window.addEventListener("load",function(){
-var inp=document.querySelector("input[type=search],input[type=text]");
-if(!inp||document.querySelector(".nx-ph"))return;
-var p=inp.parentElement;if(getComputedStyle(p).position==="static")p.style.position="relative";
-var words=["Ayakkabı ara...","Kulaklık ara...","Sweatshirt ara...","Gaming kulaklık ara...","PlayStation 5 ara...","Dyson Airwrap ara..."];
-var sp=document.createElement("span");sp.className="nx-ph";sp.textContent=words[0];
-inp.setAttribute("data-orig-ph",inp.placeholder||"");inp.placeholder="";
-p.appendChild(sp);
-var idx=0;setInterval(function(){idx=(idx+1)%words.length;sp.textContent=words[idx];},2600);
-function toggle(){sp.style.display=inp.value.length>0?"none":"block";}
-inp.addEventListener("input",toggle);inp.addEventListener("focus",function(){sp.style.opacity="0.25";});
-inp.addEventListener("blur",function(){sp.style.opacity="1";toggle();});
-});
-</script>
-<!-- Nexorin LangFix2 -->
-<style>
-#nx-lang-wrap { position: fixed !important; top: 8px !important; left: 10px !important; z-index: 99999 !important; }
-#nx-lang-menu { background: #161326 !important; border: 1px solid rgba(255,255,255,0.18) !important; box-shadow: 0 8px 24px rgba(0,0,0,0.6) !important; border-radius: 10px !important; padding: 4px !important; z-index: 999999 !important; }
-body { padding-top: 42px !important; }
-</style>
-<!-- Nexorin AuthCorner -->
-<style>
-.nx-auth-corner {
-  position: absolute !important;
-  top: 8px !important;
-  right: 10px !important;
-  z-index: 9999 !important;
-  display: flex !important;
-  gap: 6px !important;
-  align-items: center !important;
-  margin: 0 !important;
-}
-.nx-auth-corner button, .nx-auth-corner a {
-  padding: 5px 10px !important;
-  font-size: 12px !important;
-  border-radius: 8px !important;
-  line-height: 1.2 !important;
-  white-space: nowrap !important;
-}
-</style>
-<script>
-window.addEventListener("load",function(){
-  var btns=Array.from(document.querySelectorAll("button,a"));
-  var g=btns.find(function(el){
-    var t=(el.textContent||"").trim();
-    return t==="Giriş Yap"||t==="Log In"||t==="+ Yönetim"||t==="Çıkış Yap";
-  });
-  if(g && g.parentElement){
-    g.parentElement.classList.add("nx-auth-corner");
-  }
-});
-</script>
-<!-- Nexorin Supabase TR Bridge -->
-<script>
-(function(){
-  async function syncTrFromSupabase(){
-    if(typeof sb === 'undefined') return;
-    const grid = document.querySelector('.tr-card')?.parentElement;
-    if(!grid) return;
-    const { data, error } = await sb.from('products').select('*').like('category', 'tr_%').order('created_at', { ascending: false });
-    if(error || !data) return;
-    grid.querySelectorAll('.nx-sb-tr').forEach(el => el.remove());
-    data.forEach(p => {
-      const cat = (p.category || 'tr_giyim').replace('tr_', '');
-      const card = document.createElement('div');
-      card.className = 'tr-card nx-sb-tr';
-      card.setAttribute('data-cat', cat);
-      card.innerHTML = `
-        <img src="${p.image_url || ''}" alt="${p.title || ''}">
-        <span class="tr-badge">AMAZON TR</span>
-        <div class="tr-info">
-          <h3>${p.title || ''}</h3>
-          <div class="tr-action"><span class="tr-price">${p.price || ''}</span><a href="${p.link || '#'}" target="_blank" rel="nofollow sponsored" class="btn-tr">Fırsatı Gör →</a></div>
-        </div>`;
-      grid.insertBefore(card, grid.firstChild);
-    });
-  }
-  window.addEventListener('load', function(){
-    setTimeout(syncTrFromSupabase, 600);
-    const origLoad = window.loadProducts;
-    if(typeof origLoad === 'function'){
-      window.loadProducts = async function(){
-        const res = await origLoad.apply(this, arguments);
-        await syncTrFromSupabase();
-        return res;
-      };
-    }
-  });
-})();
-</script>
-
-<!-- Nexorin AuthPlus -->
-<style>
-#nx-user-bar {
-  display: none;
-  position: sticky;
-  top: 0;
-  z-index: 9990;
-  background: rgba(18, 13, 29, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(124, 58, 237, 0.35);
-  padding: 8px 12px;
-  font-size: 12px;
-  color: #fff;
-}
-.nx-ub-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.nx-ub-name { font-weight: 600; color: #e9d5ff; }
-.nx-ub-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.nx-ub-btn {
-  padding: 5px 9px;
-  border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.18);
-  background: rgba(124, 58, 237, 0.22);
-  color: #fff;
-  font-size: 11px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.nx-ub-btn.active { background: #7c3aed; border-color: #a78bfa; }
-.nx-ub-out { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.45); }
-.nx-fav-btn {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  z-index: 6;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(18, 13, 29, 0.72);
-  color: #fff;
-  font-size: 16px;
-  line-height: 30px;
-  text-align: center;
-  cursor: pointer;
-  padding: 0;
-}
-.nx-fav-btn.saved { color: #fb7185; }
-.tr-card { position: relative; }
-</style>
-
-<div id="nx-user-bar">
-  <div class="nx-ub-inner">
-    <span class="nx-ub-name" id="nx-ub-greeting">Hoş geldin!</span>
-    <div class="nx-ub-links">
-      <button type="button" class="nx-ub-btn" id="nx-ub-favs">❤️ Favorilerim (<span id="nx-fav-count">0</span>)</button>
-      <button type="button" class="nx-ub-btn" onclick="var c=Array.from(document.querySelectorAll('.tr-filter-btn')).find(b=>b.textContent.trim()==='Çocuk'); if(c){c.click(); c.scrollIntoView({behavior:'smooth'});}">Çocuk</button>
-      <button type="button" class="nx-ub-btn" onclick="var g=Array.from(document.querySelectorAll('.tr-filter-btn')).find(b=>b.textContent.trim()==='Giyim'); if(g){g.click(); g.scrollIntoView({behavior:'smooth'});}">Giyim</button>
-      <button type="button" class="nx-ub-btn nx-ub-out" id="nx-ub-logout">Çıkış</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(function(){
-  let currentUser = null;
-  let favFilterOn = false;
-
-  function favKey(){
-    return currentUser ? ("nx_favs_" + currentUser.id) : null;
-  }
-  function getFavs(){
-    const k = favKey();
-    if(!k) return [];
-    try { return JSON.parse(localStorage.getItem(k) || "[]"); }
-    catch(e){ return []; }
-  }
-  function setFavs(arr){
-    const k = favKey();
-    if(!k) return;
-    localStorage.setItem(k, JSON.stringify(arr));
-    updateFavUI();
-  }
-  function getCardId(card){
-    const a = card.querySelector("a[href]");
-    return a ? a.getAttribute("href").split("?")[0] : (card.querySelector("h3")?.textContent || "").trim();
-  }
-
-  function updateFavUI(){
-    const favs = getFavs();
-    const countEl = document.getElementById("nx-fav-count");
-    if(countEl) countEl.textContent = favs.length;
-
-    document.querySelectorAll(".tr-card").forEach(card => {
-      const id = getCardId(card);
-      let btn = card.querySelector(".nx-fav-btn");
-      if(!btn){
-        btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "nx-fav-btn";
-        btn.title = "Favorilere ekle";
-        btn.onclick = function(e){
-          e.preventDefault();
-          e.stopPropagation();
-          if(!currentUser){
-            alert("Ürünleri favorilerine kaydetmek için ücretsiz Giriş Yap veya Kayıt Ol!");
-            const loginBtn = Array.from(document.querySelectorAll("button,a")).find(b => /^(Giriş Yap|Log In)$/i.test((b.textContent||"").trim()));
-            if(loginBtn) loginBtn.click();
-            return;
-          }
-          const list = getFavs();
-          const idx = list.indexOf(id);
-          if(idx > -1) list.splice(idx, 1);
-          else list.push(id);
-          setFavs(list);
-        };
-        card.appendChild(btn);
-      }
-      const saved = currentUser && favs.includes(id);
-      btn.textContent = saved ? "♥" : "♡";
-      btn.classList.toggle("saved", !!saved);
-
-      if(favFilterOn){
-        card.style.display = saved ? "" : "none";
-      }
-    });
-  }
-
-  function setupRegisterFields(){
-    const box = Array.from(document.querySelectorAll("form, div")).find(el => {
-      const h = el.querySelector("h2,h3");
-      return h && /(kayıt ol|giriş yap)/i.test(h.textContent) && el.querySelector("input[type='email']");
-    });
-    if(!box) return;
-    const h = box.querySelector("h2,h3");
-    const isReg = h && /kayıt ol/i.test(h.textContent);
-
-    let perk = box.querySelector("#nx-reg-perk");
-    let nameRow = box.querySelector("#nx-name-row");
-    const emailInput = box.querySelector("input[type='email']");
-    if(!emailInput) return;
-
-    if(!perk){
-      perk = document.createElement("div");
-      perk.id = "nx-reg-perk";
-      perk.style.cssText = "font-size:12px;color:#d8b4fe;margin-bottom:10px;text-align:center;";
-      perk.textContent = "Üye ol: Beğendiğin ürünleri favorilerine kaydet ve özel fırsatları takip et!";
-      emailInput.parentElement.insertBefore(perk, emailInput);
-    }
-    if(!nameRow){
-      nameRow = document.createElement("div");
-      nameRow.id = "nx-name-row";
-      nameRow.style.cssText = "display:flex;gap:8px;margin-bottom:10px;";
-      nameRow.innerHTML = `<input id="nx-first-name" type="text" placeholder="Adınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;"><input id="nx-last-name" type="text" placeholder="Soyadınız" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:#0f0a19;color:#fff;">`;
-      emailInput.parentElement.insertBefore(nameRow, emailInput);
-    }
-
-    perk.style.display = isReg ? "block" : "none";
-    nameRow.style.display = isReg ? "flex" : "none";
-
-    const submitBtn = Array.from(box.querySelectorAll("button")).find(b => /kayıt ol/i.test((b.textContent||"").trim()) && !/hesabın yok mu/i.test((b.textContent||"").trim()));
-    if(submitBtn && !submitBtn.dataset.nxBound){
-      submitBtn.dataset.nxBound = "1";
-      submitBtn.addEventListener("click", async function(e){
-        const curH = box.querySelector("h2,h3");
-        if(!curH || !/kayıt ol/i.test(curH.textContent)) return;
-        if(typeof sb === "undefined") return;
-        const fn = (document.getElementById("nx-first-name")?.value || "").trim();
-        const ln = (document.getElementById("nx-last-name")?.value || "").trim();
-        const em = (emailInput.value || "").trim();
-        const pwInput = box.querySelector("input[type='password']");
-        const pw = (pwInput?.value || "").trim();
-        if(!fn || !ln || !em || pw.length < 6){
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          alert("Lütfen Ad, Soyad, E-posta ve en az 6 karakterli şifre girin.");
-          return;
-        }
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const { error } = await sb.auth.signUp({
-          email: em,
-          password: pw,
-          options: {
-            emailRedirectTo: window.location.origin + window.location.pathname,
-            data: { first_name: fn, last_name: ln, full_name: fn + " " + ln }
-          }
-        });
-        if(error){
-          alert("Kayıt hatası: " + error.message);
-          return;
-        }
-        alert("Kayıt alındı! E-posta kutuna gelen onay linkine dokunarak hesabını aktifleştirebilirsin.");
-      }, true);
-    }
-  }
-
-  async function syncUserBar(){
-    if(typeof sb === "undefined") return;
-    const bar = document.getElementById("nx-user-bar");
-    const greet = document.getElementById("nx-ub-greeting");
-    const { data } = await sb.auth.getUser();
-    currentUser = data?.user || null;
-    if(currentUser){
-      const meta = currentUser.user_metadata || {};
-      let name = (meta.first_name || meta.full_name || "").trim();
-      if (!name) {
-        if (currentUser.email === "kubilayaltikarde6@gmail.com") {
-          name = "Kubilay";
-        } else {
-          let raw = (currentUser.email || "").split("@")[0].replace(/[._0-9-]+/g, " ").trim();
-          name = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Dostum";
-        }
-      }
-      const welcomes = [
-        "Hoş geldin " + name + ", çayını aldıysan fırsatlara bakalım ☕",
-        "Oo kimler gelmiş! Selam " + name + " 👋",
-        name + " geldiyse bugün kesin güzel bir fırsat yakalarız 🚀",
-        "Sefalar getirdin " + name + ", vitrin seni bekliyordu ✨"
-      ];
-      const msg = welcomes[Math.floor(Math.random() * welcomes.length)];
-      greet.textContent = msg;
-      bar.style.display = "block";
-    } else {
-      bar.style.display = "none";
-      favFilterOn = false;
-    }
-    updateFavUI();
-  }
-
-  window.addEventListener("load", function(){
-    const bar = document.getElementById("nx-user-bar");
-    if(bar && document.body.firstChild){
-      document.body.insertBefore(bar, document.body.firstChild);
-    }
-    document.getElementById("nx-ub-logout").onclick = async function(){
-      if(typeof sb !== "undefined"){
-        await sb.auth.signOut();
-        location.reload();
-      }
-    };
-    const favBtn = document.getElementById("nx-ub-favs");
-    favBtn.onclick = function(){
-      favFilterOn = !favFilterOn;
-      favBtn.classList.toggle("active", favFilterOn);
-      if(!favFilterOn){
-        document.querySelectorAll(".tr-card").forEach(c => c.style.display = "");
-      }
-      updateFavUI();
-      const first = document.querySelector(".tr-card");
-      if(first) first.scrollIntoView({behavior:"smooth"});
-    };
-    setInterval(setupRegisterFields, 500);
-    setInterval(updateFavUI, 1200);
-    setTimeout(syncUserBar, 800);
-    if(typeof sb !== "undefined" && sb.auth){
-      sb.auth.onAuthStateChange(() => syncUserBar());
-    }
-  });
-})();
-</script>
-
-<script id="nx-hide-dup-chips">
-(function(){
-  function cleanChips(){
-    var bar = document.getElementById("nx-user-bar");
-    if(!bar) return;
-    Array.from(bar.querySelectorAll("button, a")).forEach(function(el){
-      var t = (el.textContent || "").trim();
-      if(t === "Çocuk" || t === "Giyim" || t === "Türkiye (TL)"){
-        el.style.display = "none";
-      }
-    });
-  }
-  setInterval(cleanChips, 250);
-  cleanChips();
-})();
-</script>
-
-<script id="nx-unstick-tr">
-(function(){
-  function unstickTR(){
-    var el = Array.from(document.querySelectorAll("button, div, a, select")).find(function(x){
-      var t = (x.textContent || "").trim();
-      return (t === "TR ▾" || t === "TR" || t === "🇹🇷 TR ▾") && x.children.length <= 2;
-    });
-    if(!el) return;
-    var p = el;
-    for(var i = 0; i < 4 && p && p !== document.body; i++){
-      var cs = window.getComputedStyle(p);
-      if(cs.position === "fixed" || cs.position === "sticky"){
-        p.style.position = "static";
-        p.style.top = "auto";
-        p.style.left = "auto";
-        p.style.zIndex = "auto";
-      }
-      p = p.parentElement;
-    }
-  }
-  unstickTR();
-  setTimeout(unstickTR, 300);
-})();
-</script>
-
-
-
-
-
-<script>
-(function(){
-  const i18nMap = {
-    // UI / Butonlar / Rozetler
-    "çocuk": { tr: "Çocuk", en: "Kids", ru: "Дети" },
-    "incele →": { tr: "İncele →", en: "View →", ru: "Смотреть →" },
-    "ücretsiz": { tr: "Ücretsiz", en: "Free", ru: "Бесплатно" },
-    "fırsatı gör →": { tr: "Fırsatı Gör →", en: "View Deal →", ru: "Смотреть →" },
-    "affi̇li̇ate": { tr: "AFFİLİATE", en: "AFFILIATE", ru: "ПАРТНЁРКА" },
-    "affiliate": { tr: "AFFİLİATE", en: "AFFILIATE", ru: "ПАРТНЁРКА" },
-    "yapay zeka & araçlar": { tr: "YAPAY ZEKA & ARAÇLAR", en: "AI & TOOLS", ru: "ИИ И ИНСТРУМЕНТЫ" },
-    "ücretsiz kaynaklar": { tr: "ÜCRETSİZ KAYNAKLAR", en: "FREE RESOURCES", ru: "БЕСПЛАТНЫЕ РЕСУРСЫ" },
-
-    // Global (USD) Urunler
-    "77 quick & easy keto recipes | e-kitap": {
-      en: "77 Quick & Easy Keto Recipes | E-book",
-      ru: "77 быстрых кето-рецептов | Электронная книга"
-    },
-    "faceless youtube automation | e-kitap": {
-      en: "Faceless YouTube Automation | E-book",
-      ru: "Автоматизация YouTube без лица | Электронная книга"
-    },
-    "fitness after 40 | e-books": {
-      en: "Fitness After 40 | E-books",
-      ru: "Фитнес после 40 | Электронные книги"
-    },
-    "30 day life reset planner | video kurs & planlayıcı": {
-      en: "30 Day Life Reset Planner | Video Course & Planner",
-      ru: "Планер перезагрузки на 30 дней | Видеокурс и планер"
-    },
-    "remove.bg | tek tıkla arka plan silme aracı": {
-      en: "Remove.bg | One-Click Background Remover",
-      ru: "Remove.bg | Удаление фона в один клик"
-    },
-    "notion | hepsi bir arada planlayıcı & not uygulaması": {
-      en: "Notion | All-in-One Planner & Notes App",
-      ru: "Notion | Универсальный планер и заметки"
-    },
-    "capcut | hızlı video düzenleme & altyazı aracı": {
-      en: "CapCut | Fast Video Editing & Captions Tool",
-      ru: "CapCut | Быстрый монтаж видео и субтитры"
-    },
-    "canva | hazır tasarım & sosyal medya şablonları": {
-      en: "Canva | Ready Designs & Social Media Templates",
-      ru: "Canva | Готовые дизайны и шаблоны для соцсетей"
-    },
-    "chatgpt | yapay zeka asistanı & içerik üretici": {
-      en: "ChatGPT | AI Assistant & Content Creator",
-      ru: "ChatGPT | ИИ-ассистент и генератор контента"
-    },
-    "870 chatgpt prompts | satış ortaklığı & pazarlama paketi": {
-      en: "870 ChatGPT Prompts | Affiliate & Marketing Pack",
-      ru: "870 промптов ChatGPT | Пакет для маркетинга"
-    },
-    "etsy starter kit | yeni başlayanlar için": {
-      en: "Etsy Starter Kit | For Beginners",
-      ru: "Стартовый набор Etsy | Для начинающих"
-    },
-
-    // Turkiye (TRY) Urunler
-    "baxter erkek dik yakalı fermuarlı sweatshirt": {
-      en: "BAXTER Men's Stand Collar Zip Sweatshirt",
-      ru: "Мужская толстовка на молнии BAXTER"
-    },
-    "crocs crocband unisex terlik": {
-      en: "Crocs Crocband Unisex Clogs",
-      ru: "Унисекс сабо Crocs Crocband"
-    },
-    "defacto erkek çocuk regular fit kapüşonlu sweatshirt": {
-      en: "DeFacto Boys' Regular Fit Hooded Sweatshirt",
-      ru: "Толстовка с капюшоном DeFacto для мальчиков"
-    },
-    "defacto regular fit kapüşonlu sweatshirt erkek çocuk": {
-      en: "DeFacto Regular Fit Boys' Hooded Sweatshirt",
-      ru: "Толстовка DeFacto с капюшоном для мальчиков"
-    },
-    "huawei freebuds se 2 bluetooth kulaklık": {
-      en: "HUAWEI FreeBuds SE 2 Bluetooth Earbuds",
-      ru: "Беспроводные наушники HUAWEI FreeBuds SE 2"
-    },
-    "hummel joneq white/black erkek spor ayakkabı": {
-      en: "Hummel Joneq White/Black Men's Sneakers",
-      ru: "Мужские кроссовки Hummel Joneq White/Black"
-    },
-    "jabor kız çocuk nakışlı bisiklet yaka comfort mavi eşofman takımı": {
-      en: "JABOR Girls' Embroidered Crew Neck Blue Tracksuit",
-      ru: "JABOR синий детский костюм с вышивкой"
-    },
-    "kız çocuk peluş unicorn %100 pamuk kalın siyah eşofman takım": {
-      en: "Girls' Plush Unicorn 100% Cotton Black Tracksuit",
-      ru: "Чёрный детский хлопковый костюм с единорогом"
-    },
-    "pembe çiçekli kız çocuk yeşil eşofman takım": {
-      en: "Girls' Pink Floral Green Tracksuit",
-      ru: "Зелёный костюм для девочек с розовыми цветами"
-    },
-    "puma court classic clean sneaker": {
-      en: "Puma Court Classic Clean Sneaker",
-      ru: "Кроссовки Puma Court Classic Clean"
-    },
-    "puma essentials raglan crew set bebek eşofman takımı": {
-      en: "Puma Essentials Raglan Crew Baby Tracksuit",
-      ru: "Детский костюм Puma Essentials Raglan Crew"
-    },
-    "soundcore r50i nc bluetooth kulaklık": {
-      en: "Soundcore R50i NC Bluetooth Earbuds",
-      ru: "Беспроводные наушники Soundcore R50i NC"
-    },
-    "timshel kapüşonlu hoodie sweatshirt şardonlu": {
-      en: "TIMSHEL Fleece Hooded Sweatshirt",
-      ru: "Толстовка с капюшоном TIMSHEL с начёсом"
-    },
-    "tommy hilfiger erkek temel pamuklu yuvarlak yaka kazak": {
-      en: "Tommy Hilfiger Men's Cotton Crew Neck Sweater",
-      ru: "Tommy Hilfiger мужской хлопковый свитер"
-    },
-    "adidas erkek ultrarun 5 tr ayakkabı": {
-      en: "adidas Men's Ultrarun 5 TR Shoes",
-      ru: "Мужские кроссовки adidas Ultrarun 5 TR"
-    },
-    "adidas grand court base 2.0 erkek": {
-      en: "adidas Grand Court Base 2.0 Men's",
-      ru: "Мужские кеды adidas Grand Court Base 2.0"
-    },
-    "sony playstation 5 slim digital (825 gb)": {
-      en: "Sony PlayStation 5 Slim Digital (825 GB)",
-      ru: "Sony PlayStation 5 Slim Digital (825 ГБ)"
-    },
-    "dyson airwrap i.d. saç şekillendirme seti": {
-      en: "Dyson Airwrap i.d. Hair Styling Set",
-      ru: "Стайлер для волос Dyson Airwrap i.d."
-    },
-    "moodix ko23nb1701 anc bluetooth kulaküstü kulaklık": {
-      en: "Moodix KO23NB1701 ANC Over-Ear Headphones",
-      ru: "Накладные наушники Moodix KO23NB1701 ANC"
-    },
-    "uyguntarz oversize fermuarlı kapüşonlu takım": {
-      en: "UygunTarz Oversize Zip-Up Hoodie Set",
-      ru: "Спортивный костюм оверсайз на молнии UygunTarz"
-    },
-    "uyguntarz tokyo baskılı oversize sweatshirt": {
-      en: "Uyguntarz Tokyo Print Oversize Sweatshirt",
-      ru: "Толстовка оверсайз Uyguntarz с принтом Tokyo"
-    },
-    "uyguntarz i̇kigöz baskılı oversize sweatshirt": {
-      en: "Uyguntarz Graphic Print Oversize Sweatshirt",
-      ru: "Толстовка оверсайз Uyguntarz с принтом"
-    },
-    "uyguntarz ikigöz baskılı oversize sweatshirt": {
-      en: "Uyguntarz Graphic Print Oversize Sweatshirt",
-      ru: "Толстовка оверсайз Uyguntarz с принтом"
-    },
-    "centlee america oversize kapüşonlu sweatshirt": {
-      en: "Centlee America Oversize Hooded Sweatshirt",
-      ru: "Толстовка оверсайз с капюшоном Centlee America"
-    },
-    "mavi kapüşonlu kahverengi oversize ceket": {
-      en: "Mavi Hooded Brown Oversize Jacket",
-      ru: "Коричневая куртка оверсайз с капюшоном Mavi"
-    },
-    "cervus elora kadın oversize eşofman takımı": {
-      en: "Cervus Elora Women's Oversize Tracksuit",
-      ru: "Женский костюм оверсайз Cervus Elora"
-    },
-    "adidas advantage base 2.0 kadın spor ayakkabı": {
-      en: "adidas Advantage Base 2.0 Women's Sneakers",
-      ru: "Женские кроссовки adidas Advantage Base 2.0"
-    },
-    "asus rog pelta kablosuz gaming kulaklık": {
-      en: "ASUS ROG Pelta Wireless Gaming Headset",
-      ru: "Беспроводная игровая гарнитура ASUS ROG Pelta"
-    }
-  };
-
-  const norm = str => (str || "").replace(/\s+/g, " ").trim().toLowerCase();
-
-  function detectLang() {
-    const htmlLang = (document.documentElement.lang || "").toLowerCase();
-    if (htmlLang.startsWith("ru")) return "ru";
-    if (htmlLang.startsWith("en")) return "en";
-    if (htmlLang.startsWith("tr")) return "tr";
-    const stored = (localStorage.getItem("lang") || localStorage.getItem("nexorin_lang") || "").toLowerCase();
-    if (stored.startsWith("ru")) return "ru";
-    if (stored.startsWith("en")) return "en";
-    if (stored.startsWith("tr")) return "tr";
-    return "tr";
-  }
-
-  function findKey(text) {
-    const n = norm(text);
-    if (i18nMap[n]) return n;
-    for (const k of Object.keys(i18nMap)) {
-      if (k.length > 8 && (n.startsWith(k) || k.startsWith(n))) return k;
-    }
-    return null;
-  }
-
-  let busy = false;
-  function applyLang() {
-    if (busy) return;
-    busy = true;
-    const lang = detectLang();
-    document.querySelectorAll("h3, button, a, span, div").forEach(el => {
-      if (el.children.length > 0) return;
-      const raw = el.textContent;
-      const cur = norm(raw);
-      if (!cur) return;
-
-      if (!el.dataset.origKey) {
-        const key = findKey(cur);
-        if (key) {
-          el.dataset.origKey = key;
-          el.dataset.origText = raw;
-        }
-      }
-      if (el.dataset.origKey) {
-        const key = el.dataset.origKey;
-        const entry = i18nMap[key];
-        const target = lang === "ru" ? entry.ru : (lang === "en" ? entry.en : (entry.tr || el.dataset.origText));
-        if (target && el.textContent !== target) {
-          el.textContent = target;
-        }
-      }
-    });
-    busy = false;
-  }
-
-  const obs = new MutationObserver(() => applyLang());
-  window.addEventListener("load", () => {
-    applyLang();
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["lang"] });
-  });
-  document.addEventListener("click", () => {
-    setTimeout(applyLang, 50);
-    setTimeout(applyLang, 200);
-    setTimeout(applyLang, 500);
-  });
-})();
-</script>
-
-
-<footer style="text-align:center;padding:24px 12px;margin-top:40px;border-top:1px solid #2e2652;color:#9ca3af;font-size:14px;">
-  <a href="about.html" style="color:#a78bfa;margin:0 10px;text-decoration:none;">About / Hakkımızda</a> |
-  <a href="contact.html" style="color:#a78bfa;margin:0 10px;text-decoration:none;">Contact / İletişim</a> |
-  <a href="privacy.html" style="color:#a78bfa;margin:0 10px;text-decoration:none;">Privacy Policy</a>
-  <div style="margin-top:8px;">© 2026 Nexorin</div>
-</footer>
+  </footer>
 
 </body>
 </html>
+
