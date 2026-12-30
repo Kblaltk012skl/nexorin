@@ -18,6 +18,8 @@
       --text: #f5f2ea;
       --muted: #b5ae9e;
       --border: rgba(212, 166, 68, 0.25);
+      --whatsapp: #25D366;
+      --whatsapp-hover: #20ba56;
     }
 
     * {
@@ -143,6 +145,33 @@
       transform: translateY(-1px);
     }
 
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--whatsapp);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
     .btn-outline {
       display: inline-flex;
       align-items: center;
@@ -253,7 +282,6 @@
       font-size: 15px;
     }
 
-    /* Hizmetler Grid (Görselli) */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -487,8 +515,8 @@
       .highlight-item p {
         font-size: 11.5px;
       }
-      .btn-gold {
-        padding: 10px 16px;
+      .btn-gold, .btn-whatsapp {
+        padding: 11px 18px;
         font-size: 13px;
       }
     }
@@ -523,7 +551,10 @@
           ticari mekânlara kadar beton silme ve parlatma çözümleri sunuyoruz.
         </p>
         <div class="hero-actions">
-          <a href="#iletisim" class="btn-gold">Ücretsiz Keşif Talep Edin ↗</a>
+          <a href="#iletisim" class="btn-whatsapp">
+            <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.989 4.475-9.989 9.99 0 1.763.459 3.42 1.258 4.876L2 22l5.289-1.385c1.405.765 3.01 1.206 4.717 1.206 5.514 0 9.994-4.475 9.994-9.99C22.025 6.475 17.545 2 12.031 2zm6.216 14.129c-.256.719-1.282 1.309-1.776 1.391-.494.082-.988.163-3.13-.679-2.731-1.071-4.482-3.844-4.619-4.026-.136-.182-1.111-1.472-1.111-2.81 0-1.338.702-1.996.953-2.259.25-.263.543-.328.723-.328.18 0 .362.002.518.01.164.008.384-.062.601.464.221.535.756 1.844.821 1.976.066.132.11.287.022.463-.087.176-.132.287-.263.439-.131.152-.275.339-.393.454-.131.127-.269.266-.115.53.153.264.68 1.115 1.458 1.804.996.883 1.834 1.156 2.098 1.288.264.131.417.11.572-.066.155-.176.666-.774.843-1.037.177-.263.354-.22.597-.132.242.088 1.543.727 1.806.858.263.131.439.197.505.312.066.115.066.666-.19 1.385z"/></svg>
+            WhatsApp ile Teklif Alın
+          </a>
           <a href="#hizmetler" class="btn-outline">Hizmetlerimizi İnceleyin</a>
         </div>
       </div>
@@ -593,7 +624,7 @@
 
           <div class="service-card">
             <div class="service-media">
-              <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=900&q=80" alt="Fabrika Zeminleri" loading="lazy">
+              <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80" alt="Fabrika Zeminleri" loading="lazy">
               <div class="service-icon-overlay">▤</div>
             </div>
             <div class="service-body">
@@ -705,11 +736,12 @@
           </div>
           <div class="info-row">
             <div class="info-label">E-POSTA</div>
-            <div class="info-val">info@ademkayainsaat.com</div>
+            <div class="info-val">fucar1540@gmail.com</div>
           </div>
 
           <div class="contact-actions">
-            <a href="https://wa.me/905322892527?text=Merhaba%2C%20beton%20silme%20ve%20parlatma%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn-gold">
+            <a href="https://wa.me/905322892527?text=Merhaba%2C%20beton%20silme%20ve%20parlatma%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="btn-whatsapp">
+              <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.989 4.475-9.989 9.99 0 1.763.459 3.42 1.258 4.876L2 22l5.289-1.385c1.405.765 3.01 1.206 4.717 1.206 5.514 0 9.994-4.475 9.994-9.99C22.025 6.475 17.545 2 12.031 2zm6.216 14.129c-.256.719-1.282 1.309-1.776 1.391-.494.082-.988.163-3.13-.679-2.731-1.071-4.482-3.844-4.619-4.026-.136-.182-1.111-1.472-1.111-2.81 0-1.338.702-1.996.953-2.259.25-.263.543-.328.723-.328.18 0 .362.002.518.01.164.008.384-.062.601.464.221.535.756 1.844.821 1.976.066.132.11.287.022.463-.087.176-.132.287-.263.439-.131.152-.275.339-.393.454-.131.127-.269.266-.115.53.153.264.68 1.115 1.458 1.804.996.883 1.834 1.156 2.098 1.288.264.131.417.11.572-.066.155-.176.666-.774.843-1.037.177-.263.354-.22.597-.132.242.088 1.543.727 1.806.858.263.131.439.197.505.312.066.115.066.666-.19 1.385z"/></svg>
               WhatsApp ile Teklif Alın
             </a>
             <a href="tel:+905322892527" class="btn-outline">Hemen Ara</a>
